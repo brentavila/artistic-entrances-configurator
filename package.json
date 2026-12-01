@@ -8,6 +8,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/lib/*.test.ts",
     "audit:assets": "node scripts/audit-assets.mjs",
     "assets:process": "node scripts/process-assets.mjs",
     "assets:upload": "node --env-file=.env.local scripts/upload-supabase.mjs",
@@ -32,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
