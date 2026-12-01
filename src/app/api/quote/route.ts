@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import sharp from "sharp";
 import { business } from "@/lib/business";
+import { buildFbc, geoFromServiceArea, leadValue } from "@/lib/conversions";
 import {
   buildSummary,
   deliverToGoHighLevel,
@@ -10,7 +11,8 @@ import {
   optionalGhlFields,
   type LeadRecord,
 } from "@/lib/ghl";
-import { parseTracking, trackingFormFields } from "@/lib/lead-tracking";
+import { parseTracking } from "@/lib/lead-tracking";
+import { n8nDeliveryFields } from "@/lib/n8n-payload";
 import {
   cleanEventId,
   cleanFbCookie,
@@ -135,6 +137,13 @@ export async function POST(request: Request) {
     );
   }
 
+  const eventId = cleanEventId(asText(form.get("event_id")));
+  const fbp = cleanFbCookie(asText(form.get("fbp")));
+  const fbclid = tracking.clickIds.fbclid || tracking.firstClickIds.fbclid;
+  const fbc = buildFbc(cleanFbCookie(asText(form.get("fbc"))), fbclid);
+  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 400);
+
   const webhookUrl = process.env.N8N_QUOTE_WEBHOOK_URL;
   const ghlToken = process.env.GHL_PRIVATE_INTEGRATION_TOKEN;
 
@@ -169,9 +178,18 @@ export async function POST(request: Request) {
     );
     form.set("doorImageUrl", lead.doorImageUrl);
     // Cleaned tracking values under stable names, replacing whatever the
-    // browser sent, plus the optional GHL custom fields (ids come from the
-    // GHL_FIELD_* environment variables) as one JSON list for the workflow.
-    for (const [key, value] of Object.entries(trackingFormFields(tracking))) {
+    // browser sent, plus conversion ids and the optional GHL custom fields.
+    for (const [key, value] of Object.entries(
+      n8nDeliveryFields({
+        tracking,
+        eventId,
+        fbp,
+        fbc,
+        ip,
+        userAgent,
+        sourceUrl: lead.sourceUrl.slice(0, 500),
+      }),
+    )) {
       if (value) form.set(key, value);
       else form.delete(key);
     }
@@ -213,36 +231,60 @@ export async function POST(request: Request) {
     }
   }
 
-  // The lead is safely in the CRM. Now tell Meta and GA4 from the server, so
-  // the conversion is counted even when an ad blocker stopped the browser tags.
-  const conversions = await sendServerConversions({
-    eventId: cleanEventId(asText(form.get("event_id"))),
+  // The lead is safely in the CRM. Fire Meta CAPI + GA4 MP after the response
+  // so a slow or failed conversion never blocks the customer.
+  const geo = geoFromServiceArea(lead.inArea);
+  scheduleConversions({
+    eventId,
     leadType: lead.leadType,
     email: lead.email,
     phone: lead.phone,
     firstName: lead.firstName,
     lastName: lead.lastName,
     zip: lead.zip,
+    city: geo.city,
+    state: geo.state,
     sourceUrl: lead.sourceUrl.slice(0, 500),
-    ip: (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim(),
-    userAgent: (request.headers.get("user-agent") ?? "").slice(0, 400),
-    fbp: cleanFbCookie(asText(form.get("fbp"))),
-    fbc: cleanFbCookie(asText(form.get("fbc"))),
-    fbclid: tracking.clickIds.fbclid || tracking.firstClickIds.fbclid,
+    ip,
+    userAgent,
+    fbp,
+    fbc,
+    fbclid,
     gaClientId: tracking.gaClientId,
     gaSessionId: tracking.gaSessionId,
     doorId: lead.doorId,
-    value: 0,
+    value: leadValue(),
+    serviceArea: lead.serviceArea,
   });
-  if (process.env.NODE_ENV !== "production") {
-    console.info(`[quote] conversions meta=${conversions.meta} ga4=${conversions.ga4}`);
-  }
 
   return NextResponse.json({
     ok: true,
     inArea: lead.inArea,
     mockupEligible: lead.mockupEligible,
+    event_id: eventId,
   });
+}
+
+function scheduleConversions(
+  lead: Parameters<typeof sendServerConversions>[0],
+) {
+  const run = () =>
+    sendServerConversions(lead)
+      .then((conversions) => {
+        if (process.env.NODE_ENV !== "production") {
+          console.info(
+            `[quote] conversions meta=${conversions.meta} ga4=${conversions.ga4}`,
+          );
+        }
+      })
+      .catch((error) => {
+        console.warn("[conversions] failed:", String(error).slice(0, 300));
+      });
+  try {
+    after(run);
+  } catch {
+    void run();
+  }
 }
 
 function asText(value: FormDataEntryValue | null) {

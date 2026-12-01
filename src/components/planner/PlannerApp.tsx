@@ -557,6 +557,9 @@ export function PlannerApp() {
         opts: designOpts({ glassId: glass.id, finishId: finish.id, handleId: handle.id }),
         email: String(form.get("email") ?? ""),
         phone: String(form.get("phone") ?? ""),
+        firstName: String(form.get("firstName") ?? ""),
+        lastName: String(form.get("lastName") ?? ""),
+        zip: String(form.get("zip") ?? ""),
       });
     } catch (error) {
       setStatus("error");

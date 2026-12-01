@@ -12,7 +12,7 @@ Step-by-step for moving the domain to the new site and making attribution and co
 | Email sending (GHL / Mailgun) | SPF TXT includes `spf.leadconnectorhq.com` and `mailgun.org` | **Do not touch** |
 | Google verification | Two `google-site-verification` TXT records | **Do not touch** |
 | Shopify store | `artisticentrances.shop` (Shopify) | Add tracking only |
-| Tag Manager | GTM-TPFGF2VM loads GA4 `G-4CTB6N724J` and Google Ads `AW-17928892397` | Keep |
+| Tag Manager | GTM-TPFGF2VM loads GA4 `G-4CTB6N724J` and Google Ads `AW-18607414142` | Keep. Pause old Meta Custom HTML + /thank-you tags (see `docs/tracking.md`) |
 
 The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. The new site permanently redirects the last two to `/privacy`.
 
@@ -41,7 +41,7 @@ The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. 
    - Do **not** mark `lead_received`. It is the server-side backup used for reconciliation; marking both would count every lead twice.
 7. **Admin → Data retention:** set event data to **14 months**.
 8. **Admin → Product links:**
-   - Link **Google Ads** (account with `AW-17928892397`).
+   - Link **Google Ads** (account with `AW-18607414142`).
    - Link **Search Console** (after Phase 4).
    - Link **BigQuery** with daily export. It is free at this volume and keeps raw data forever.
 9. Optional cleanup: my test traffic used `utm_source=conductor_test`. Exclude it in Explorations.
@@ -49,7 +49,7 @@ The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. 
 ### 2. Google Ads
 
 1. **Goals → Conversions → New conversion action → Website**. Category *Submit lead form*, name `Website lead`, Count *One*, value *use the same value for each conversion* (an average job value is fine, or 0).
-   - Under **Tag setup → Use Google tag**, copy the "send to" value (`AW-17928892397/XXXXXXXX`) into Vercel as `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO`.
+   - Under **Tag setup → Use Google tag**, copy the "send to" value (`AW-18607414142/XXXXXXXX`) into Vercel as `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO`.
    - The site fires it on each lead with the lead's event id as `transaction_id`, so a lead is never counted twice.
 2. **Enhanced conversions for leads.** In the conversion action settings, turn on enhanced conversions (method: Google tag), then set `NEXT_PUBLIC_ENHANCED_CONVERSIONS=1` in Vercel. The privacy page already discloses this.
 3. **Tag Manager check (important):** GTM-TPFGF2VM already contains a Google Ads conversion tag (label `3LWsCKbShfcbEO3flOVC`).
@@ -125,10 +125,12 @@ Browser events the site sends to Meta: `PageView`, `ViewContent` (door views), `
    | `N8N_QUOTE_WEBHOOK_URL`, `N8N_QUOTE_WEBHOOK_TOKEN` *or* `GHL_PRIVATE_INTEGRATION_TOKEN`, `GHL_LOCATION_ID` | Step 4.6 |
    | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | Supabase project |
    | `REPLICATE_API_TOKEN` | Replicate (planner door removal) |
-   | `GA4_API_SECRET` | Step 1.1 |
-   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | Step 2.1 |
+   | `GA4_MEASUREMENT_ID`, `GA4_API_SECRET` | Step 1.1 (`G-4CTB6N724J`) |
+   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | Step 2.1 (`AW-18607414142/<label>`) |
+   | `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | Optional phone conversion |
    | `NEXT_PUBLIC_ENHANCED_CONVERSIONS` | `1` (Step 2.2) |
-   | `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` | Step 3 |
+   | `NEXT_PUBLIC_LEAD_VALUE` | `0` until a value is approved |
+   | `NEXT_PUBLIC_META_PIXEL_ID`, `META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` | Step 3 (pixel `854613723553225`) |
    | `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC` | Optional extra pool (Step 4.1); Google Ads pool is in code |
    | `GHL_FIELD_*` (optional) | GHL custom field ids |
 

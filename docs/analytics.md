@@ -137,6 +137,8 @@ Build both in GA4 Explore > Funnel exploration (open funnel, so a visitor can en
 
 For a deeper planner read, add `view_item` with item list `planner_home_preview` after `walk`: it separates visitors who only reached the Walk step from those who really looked at a door on their home.
 
+Conversion firing, GTM setup, env vars, and the n8n field list: **`docs/tracking.md`**.
+
 ## Conversion APIs and cross-domain (added on `conversion-tracking`)
 
 | Event | Fires when | Where | Notes |

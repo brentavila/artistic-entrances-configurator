@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import {
   currentPageType,
+  isShopUrl,
   trackClientPageView,
   trackContact,
   trackCta,
@@ -52,10 +53,16 @@ export function AnalyticsProvider() {
           currentPageType();
 
         const link = target.closest("a[href]");
-        const method = link ? contactMethod(link.getAttribute("href") ?? "") : null;
-        if (link && method) trackContact(method, locationOf(link));
         const href = link?.getAttribute("href") ?? "";
-        if (link && /^https?:\/\/(www\.)?artisticentrances\.shop(\/|$)/i.test(href)) {
+        const method = link ? contactMethod(href) : null;
+        if (link && method) {
+          const phone =
+            method === "phone"
+              ? (link.textContent ?? "").trim() || href.replace(/^tel:/i, "")
+              : undefined;
+          trackContact(method, locationOf(link), { phone });
+        }
+        if (link && isShopUrl(href)) {
           trackShopClick(href.slice(0, 200), locationOf(link));
         }
 
