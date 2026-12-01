@@ -14,7 +14,7 @@ Do this in GTM-TPFGF2VM **before** this branch ships, or Meta and Ads will doubl
 2. **Pause `/thank-you` tags** (and any trigger whose path is `/thank-you` or `/thank-you/`). This App Router site has no thank-you URL; leads stay on the form.
 3. Keep the **Google tag** (GA4 `G-4CTB6N724J` + Ads `AW-18607414142`) and the **Conversion Linker**.
 4. Confirm the Google tag's **cross-domain linker** includes `artisticentrances.co` and `artisticentrances.shop`. Links to the shop are real `<a href="https://artisticentrances.shop">` elements so the linker can append `_gl`. Do not also append `utm_*` / `gclid` in code.
-5. Create the Custom Event triggers in the table below. Do **not** also import GA4 `generate_lead` into Ads as a primary conversion.
+5. Create the Custom Event triggers in the table below. **GTM owns Google Ads lead and phone-click conversions.** Do **not** also import GA4 `generate_lead` into Ads as a primary conversion, and do **not** set the site-side `NEXT_PUBLIC_GOOGLE_ADS_*_SEND_TO` vars.
 
 ## Event table
 
@@ -22,8 +22,8 @@ Every dataLayer push is `{ event, ...params }` plus a `gtag('event', name, param
 
 | dataLayer `event` | When | Key parameters | Meta | Ads / GTM |
 |---|---|---|---|---|
-| `generate_lead` | `/api/quote` returned ok | `event_id`, `form_type` (`quote` \| `catalog` \| `contact`), `lead_type` (`custom_door` \| `entry_planner` \| `catalog` \| `contact`), `lead_value`, `value`, `currency=USD`, `service_area`, `transaction_id` (= `event_id`) | `Lead` with `eventID` | Google Ads lead conversion via `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` (`transaction_id` = `event_id`). Trigger: Custom Event `generate_lead`. |
-| `contact_click` | `tel:` / `mailto:` / `sms:` / maps click | `event_id`, `method` (`phone` \| `email` \| `sms` \| `directions`), `cta_location`, `phone` (visible number on `tel:` clicks, including the GHL pool-swapped number) | `Contact` with `eventID` | Optional phone conversion via `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO`. Trigger: Custom Event `contact_click` + `method` equals `phone`. |
+| `generate_lead` | `/api/quote` returned ok | `event_id`, `form_type` (`quote` \| `catalog` \| `contact`), `lead_type`, `lead_value`, `value`, `currency=USD`, `service_area`, `transaction_id` (= `event_id`), `user_data` (email, E.164 `phone_number`, `address` — only keys that have values). `user_data` is **only** on this event. | `Lead` with `eventID` | **GTM** Google Ads lead conversion on Custom Event `generate_lead`. Use `user_data` for enhanced conversions. Site-side `send_to` stays unset. |
+| `contact_click` | `tel:` / `mailto:` / `sms:` / maps click | `event_id`, `method` (`phone` \| `email` \| `sms` \| `directions`), `cta_location`, `phone` (visible number on `tel:` clicks, including the GHL pool-swapped number). No `user_data`. | `Contact` with `eventID` | **GTM** phone conversion on Custom Event `contact_click` + `method` equals `phone`. Site-side `send_to` stays unset. |
 | `view_item` | Door / catalog-style door view | `event_id`, `items[]` (GA4 item schema), `funnel_stage` | `ViewContent` with `eventID` | Trigger: Custom Event `view_item` if needed. |
 | `configurator_step` | Designer or planner stepper | `flow` (`designer` \| `planner`), `step` / `step_name`, `step_index` | — | Trigger: Custom Event `configurator_step`. `funnel_step` still fires for existing GA4 funnels. |
 | `begin_checkout` | First focus on a quote/lead form, **or** click to artisticentrances.shop | Form: `lead_type`, `funnel_stage=quote`. Shop: `checkout_type=shopify`, `destination`, `cta_location` | `InitiateCheckout` | Shop outbound: also `shop_click`. Trigger on `begin_checkout` where `checkout_type` equals `shopify`, or on `shop_click`. |
@@ -31,7 +31,7 @@ Every dataLayer push is `{ event, ...params }` plus a `gtag('event', name, param
 
 Designer steps: `start`, `door`, `details`, `review`, `quote`. Planner steps: `door`, `opening`, `photo`, `walk`, `quote`.
 
-Lead value is `NEXT_PUBLIC_LEAD_VALUE` (default **0**, USD) everywhere: Ads conversion, Meta Lead, GA4 `generate_lead`, CAPI, and Measurement Protocol. Do not raise it without owner approval.
+Lead value is `NEXT_PUBLIC_LEAD_VALUE` (default **0**, USD) everywhere: Meta Lead, GA4 `generate_lead`, CAPI, and Measurement Protocol. Google Ads conversions are fired in GTM from these events. Do not raise the value without owner approval.
 
 ## GTM variables to create
 
@@ -46,8 +46,9 @@ Lead value is `NEXT_PUBLIC_LEAD_VALUE` (default **0**, USD) everywhere: Ads conv
 | `DL - step_name` | Data Layer Variable | `step_name` |
 | `DL - checkout_type` | Data Layer Variable | `checkout_type` |
 | `DL - destination` | Data Layer Variable | `destination` |
+| `DL - user_data` | Data Layer Variable | `user_data` (generate_lead only) |
 
-Use `DL - event_id` as the Google Ads `transaction ID` and as Meta `eventID` if you keep any pixel tags (you should not — pause them).
+Use `DL - event_id` as the Google Ads `transaction ID`. Wire `DL - user_data` into the Ads conversion tag's enhanced conversions. Pause leftover Meta pixel tags.
 
 ## Environment variables (Vercel)
 
@@ -61,9 +62,9 @@ Use `DL - event_id` as the Google Ads `transaction ID` and as Meta `eventID` if 
 | `META_TEST_EVENT_CODE` | CAPI test events | Remove after Events Manager testing. |
 | `GA4_MEASUREMENT_ID` | Measurement Protocol | Defaults to `G-4CTB6N724J`. |
 | `GA4_API_SECRET` | Measurement Protocol `lead_received` | Server only. Off when empty. Not a key event. |
-| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | Ads lead conversion | `AW-18607414142/<label>`. Off when empty. Never the retired `AW-17928892397` tag. |
-| `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | Ads phone conversion | Optional. Fired on `tel:` click. |
-| `NEXT_PUBLIC_ENHANCED_CONVERSIONS` | Enhanced conversions | Set to `1`. Sends email, E.164 phone, name, ZIP, and Las Vegas address (when the ZIP is in-area) via `gtag('set', 'user_data', …)` **before** the conversion. Not copied onto Tag Manager event objects. |
+| `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | **Leave unset** | GTM owns Ads lead conversions. Setting this would double-count. Code is inert when empty. |
+| `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | **Leave unset** | GTM owns Ads phone conversions. Setting this would double-count. Code is inert when empty. |
+| `NEXT_PUBLIC_ENHANCED_CONVERSIONS` | Optional | `1` also calls `gtag('set', 'user_data', …)`. GTM should prefer `user_data` on the `generate_lead` dataLayer event. |
 | `NEXT_PUBLIC_LEAD_VALUE` | Value on all lead conversions | Default `0`. |
 | `GHL_FIELD_*` | Optional GHL custom fields | See `.env.example`. Empty = skipped. |
 | `N8N_QUOTE_WEBHOOK_URL` | Lead delivery | Production path. Conversions run only after this (or GHL) succeeds. |

@@ -109,7 +109,7 @@ Google Tag Manager container: `GTM-TPFGF2VM`. GA4 `G-4CTB6N724J`. Meta pixel `85
 
 Lead and conversion events: `generate_lead`, `contact_click`, `view_item`, `configurator_step`, `begin_checkout` / `shop_click`. Full table, GTM setup, and Vercel env vars: `docs/tracking.md`. Event dictionary: `docs/analytics.md`.
 
-Visitor contact details are not copied onto Tag Manager event objects. Enhanced conversions (when enabled) set `gtag('set', 'user_data', …)` separately.
+`generate_lead` includes `user_data` (email, E.164 phone, name, address) for GTM Google Ads enhanced conversions. Other events do not. Site-side Ads `send_to` vars stay unset so GTM is the only Ads conversion path.
 
 ## Launch Checklist
 

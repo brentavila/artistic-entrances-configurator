@@ -11,12 +11,14 @@
 import { attributionFields, deviceClass, gaIds, visitCount } from "./attribution";
 import {
   buildFbc,
+  compactUserData,
   formTypeFor,
   ga4MeasurementId,
   isShopUrl,
   LEAD_CURRENCY,
   leadValue,
   toE164,
+  withLeadUserData,
 } from "./conversions";
 import { interestFields, recordInterest } from "./interest";
 import { serviceAreaForZip } from "./service-area";
@@ -38,9 +40,9 @@ function layer(): unknown[] {
 
 export const GA4_ID = ga4MeasurementId();
 const ENHANCED_CONVERSIONS = process.env.NEXT_PUBLIC_ENHANCED_CONVERSIONS === "1";
-/** Google Ads lead conversion, "AW-18607414142/<label>". Off when empty. */
+/** Site-side Ads lead conversion. Must stay empty — GTM owns Ads conversions. */
 const ADS_LEAD_SEND_TO = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO ?? "";
-/** Google Ads phone-click conversion. Off when empty. */
+/** Site-side Ads phone conversion. Must stay empty — GTM owns Ads conversions. */
 const ADS_PHONE_SEND_TO = process.env.NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO ?? "";
 const META_EVENT_IDS = new Set(["view_item", "generate_lead", "contact_click"]);
 
@@ -154,18 +156,29 @@ function gtag(..._args: unknown[]) {
 export function track(name: string, params: Params = {}) {
   try {
     if (typeof window === "undefined") return;
-    const base: Params = { page_type: currentPageType(), ...params };
+    const userData = params.user_data;
+    const rest = { ...params };
+    delete rest.user_data;
+    const base: Params = { page_type: currentPageType(), ...rest };
     if (META_EVENT_IDS.has(name) && !base.event_id) base.event_id = newEventId();
     const items = base.items;
+    const layerEvent = withLeadUserData(
+      name,
+      { event: name, ...base },
+      name === "generate_lead" && userData && typeof userData === "object"
+        ? (userData as ReturnType<typeof compactUserData>)
+        : undefined,
+    );
     if (Array.isArray(items)) {
       const ecommerce: Params = { items };
       if (base.value !== undefined) ecommerce.value = base.value;
       if (base.currency !== undefined) ecommerce.currency = base.currency;
       layer().push({ ecommerce: null });
-      layer().push({ event: name, ...base, ecommerce });
+      layer().push({ ...layerEvent, ecommerce });
     } else {
-      layer().push({ event: name, ...base });
+      layer().push(layerEvent);
     }
+    // GA4 and Meta do not get raw user_data. GTM reads it from the dataLayer object.
     gtag("event", name, { ...base, send_to: GA4_ID });
     sendToMeta(name, base);
   } catch {
@@ -320,9 +333,11 @@ export function leadSubmitted(input: {
     const serviceArea =
       input.serviceArea ||
       (input.zip ? serviceAreaForZip(input.zip).label : "");
-    setEnhancedUserData(input);
+    const user_data = compactUserData(input);
+    setEnhancedUserData(user_data);
+    // GTM owns Google Ads conversions. These send_to tags stay inert unless
+    // the env vars are set — they must remain empty to avoid double counting.
     if (ADS_LEAD_SEND_TO) {
-      // transaction_id lets Google Ads drop a duplicate of the same lead.
       gtag("event", "conversion", clean({
         send_to: ADS_LEAD_SEND_TO,
         value,
@@ -339,6 +354,7 @@ export function leadSubmitted(input: {
       lead_value: value,
       service_area: serviceArea || undefined,
       transaction_id: input.eventId,
+      ...(user_data ? { user_data } : {}),
       ...stage(input.opts, "lead"),
       ...(input.door ? { items: [doorItem(input.door, input.opts)] } : {}),
     });
@@ -348,36 +364,9 @@ export function leadSubmitted(input: {
   }
 }
 
-function setEnhancedUserData(input: {
-  email?: string;
-  phone?: string;
-  firstName?: string;
-  lastName?: string;
-  zip?: string;
-}) {
-  if (!ENHANCED_CONVERSIONS) return;
-  const email = input.email?.trim();
-  const phone = input.phone ? toE164(input.phone) : "";
-  if (!email && !phone) return;
-  const zip = input.zip?.replace(/\D/g, "").slice(0, 5);
-  const inArea = zip ? serviceAreaForZip(zip).inArea : false;
-  const address = clean({
-    first_name: input.firstName?.trim(),
-    last_name: input.lastName?.trim(),
-    postal_code: zip,
-    country: "US",
-    city: inArea ? "Las Vegas" : undefined,
-    region: inArea ? "NV" : undefined,
-  });
-  gtag(
-    "set",
-    "user_data",
-    clean({
-      email,
-      phone_number: phone,
-      address: Object.keys(address).length ? address : undefined,
-    }),
-  );
+function setEnhancedUserData(user_data: ReturnType<typeof compactUserData>) {
+  if (!ENHANCED_CONVERSIONS || !user_data) return;
+  gtag("set", "user_data", user_data);
 }
 
 /* ---------- Custom events ---------- */

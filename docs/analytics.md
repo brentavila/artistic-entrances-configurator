@@ -54,9 +54,9 @@ The strongest pre-lead interest signal in the planner. A door counts only when i
 
 ## Google Ads
 
-`generate_lead` is also pushed to the Tag Manager dataLayer as `{ event: "generate_lead", ... }`. In GTM, create a Custom Event trigger named `generate_lead` and attach it to the existing Ads conversion tag. Avoid also importing the GA4 `generate_lead` key event into Ads as a primary conversion, or leads will be counted twice.
+`generate_lead` is pushed to the Tag Manager dataLayer as `{ event: "generate_lead", event_id, form_type, lead_value, currency, service_area, user_data, ... }`. **GTM owns the Google Ads lead and phone-click conversion tags.** Leave `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` and `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` empty so the site does not fire a second conversion. Avoid also importing the GA4 `generate_lead` key event into Ads as a primary conversion.
 
-Enhanced conversions are off by default. Set `NEXT_PUBLIC_ENHANCED_CONVERSIONS=1` (and rebuild) to let `leadSubmitted` call `gtag('set', 'user_data', { email, phone_number })` before the event. When the flag is on, the email and phone ARE placed on the page's dataLayer, as a `gtag('set', 'user_data', ...)` entry, so Google's tags can hash and send them. They are never in event parameters or in the `{ event, ... }` objects Tag Manager triggers see. Turn on enhanced conversions for leads in the Google Ads conversion settings at the same time.
+`user_data` (`email`, E.164 `phone_number`, `address`) is included **only** on the `generate_lead` dataLayer object, and only for keys that have values. GTM should use that object for enhanced conversions. Other events never carry `user_data`.
 
 ## Data sent with each lead
 
@@ -146,7 +146,7 @@ Conversion firing, GTM setup, env vars, and the n8n field list: **`docs/tracking
 | `shop_click` | A link to artisticentrances.shop is clicked | `AnalyticsProvider.tsx` | `destination`, `cta_location`. GA4 cross-domain linking itself is configured in GA4 admin (see `docs/launch-runbook.md`). |
 | `lead_received` | Server side, after a lead reaches the CRM | `src/lib/server-conversions.ts` (GA4 Measurement Protocol) | Same `event_id` as the browser's `generate_lead`. Reconciliation only; **not** a key event. Needs `GA4_API_SECRET`. |
 | Meta `Lead` (server) | Same moment as `lead_received` | `src/lib/server-conversions.ts` (Meta Conversions API) | Same `event_id` as the browser pixel's `Lead`, so Meta deduplicates. Needs `NEXT_PUBLIC_META_PIXEL_ID` + `META_CAPI_ACCESS_TOKEN`. |
-| Google Ads `conversion` | Browser, with `generate_lead` | `src/lib/analytics.ts` | `transaction_id` = `event_id`. Needs `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO`. |
+| Google Ads `conversion` | GTM, on `generate_lead` / `contact_click` | GTM-TPFGF2VM | Site-side `send_to` stays unset to avoid double counting. |
 
 `generate_lead` now carries `event_id`. Every lead form creates one id per submission (`appendTrackingFields` returns it) and sends it with the form, so the browser pixel, the Conversions API, Google Ads and GA4 all refer to the same lead.
 

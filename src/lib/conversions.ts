@@ -3,6 +3,7 @@
  * Google Ads tags, Meta CAPI, and the n8n lead payload. Nothing here talks
  * to the network or throws.
  */
+import { isGreaterLasVegasZip, zip5 } from "./service-area";
 
 /** The one Meta pixel for artisticentrances.co and the Shopify store. */
 export const DEFAULT_META_PIXEL_ID = "854613723553225";
@@ -91,4 +92,75 @@ export function isShopUrl(href: string): boolean {
 /** City / state for CAPI when the form only collected a ZIP. */
 export function geoFromServiceArea(inArea: boolean): { city: string; state: string } {
   return inArea ? { city: "las vegas", state: "nv" } : { city: "", state: "" };
+}
+
+export type LeadUserDataInput = {
+  email?: string;
+  phone?: string;
+  firstName?: string;
+  lastName?: string;
+  zip?: string;
+};
+
+export type LeadAddress = {
+  first_name?: string;
+  last_name?: string;
+  postal_code?: string;
+  country?: string;
+  city?: string;
+  region?: string;
+};
+
+export type LeadUserData = {
+  email?: string;
+  phone_number?: string;
+  address?: LeadAddress;
+};
+
+function omitEmpty<T extends Record<string, unknown>>(value: T): Partial<T> {
+  const out: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (item !== undefined && item !== "") out[key] = item;
+  }
+  return out as Partial<T>;
+}
+
+/**
+ * Enhanced-conversions user_data for the generate_lead dataLayer object
+ * (and gtag('set','user_data')). Empty keys are omitted. Undefined when
+ * nothing usable was collected.
+ */
+export function compactUserData(input: LeadUserDataInput): LeadUserData | undefined {
+  const email = input.email?.trim() || undefined;
+  const phone_number = input.phone ? toE164(input.phone) || undefined : undefined;
+  const postal_code = input.zip ? zip5(input.zip) || undefined : undefined;
+  const inArea = postal_code ? isGreaterLasVegasZip(postal_code) : false;
+  const address = omitEmpty({
+    first_name: input.firstName?.trim() || undefined,
+    last_name: input.lastName?.trim() || undefined,
+    postal_code: postal_code?.length === 5 ? postal_code : undefined,
+    country: "US",
+    city: inArea ? "Las Vegas" : undefined,
+    region: inArea ? "NV" : undefined,
+  });
+  // Country alone is not useful; drop address if it has no identity fields.
+  if (!address.first_name && !address.last_name && !address.postal_code) {
+    delete address.country;
+  }
+  const user_data = omitEmpty({
+    email,
+    phone_number,
+    address: Object.keys(address).length ? address : undefined,
+  });
+  return Object.keys(user_data).length ? user_data : undefined;
+}
+
+/** user_data is only attached to generate_lead. Other events drop it. */
+export function withLeadUserData<T extends Record<string, unknown>>(
+  eventName: string,
+  payload: T,
+  user_data?: LeadUserData,
+): T & { user_data?: LeadUserData } {
+  if (eventName === "generate_lead" && user_data) return { ...payload, user_data };
+  return payload;
 }

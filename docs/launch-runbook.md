@@ -49,9 +49,9 @@ The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. 
 ### 2. Google Ads
 
 1. **Goals → Conversions → New conversion action → Website**. Category *Submit lead form*, name `Website lead`, Count *One*, value *use the same value for each conversion* (an average job value is fine, or 0).
-   - Under **Tag setup → Use Google tag**, copy the "send to" value (`AW-18607414142/XXXXXXXX`) into Vercel as `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO`.
-   - The site fires it on each lead with the lead's event id as `transaction_id`, so a lead is never counted twice.
-2. **Enhanced conversions for leads.** In the conversion action settings, turn on enhanced conversions (method: Google tag), then set `NEXT_PUBLIC_ENHANCED_CONVERSIONS=1` in Vercel. The privacy page already discloses this.
+   - Fire it from GTM on the `generate_lead` dataLayer event (`event_id` as transaction ID, `user_data` for enhanced conversions).
+   - Leave `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` **unset** in Vercel so the site does not fire a second conversion.
+2. **Enhanced conversions for leads.** In the conversion action settings, turn on enhanced conversions. GTM reads `user_data` from the `generate_lead` event. The privacy page already discloses this.
 3. **Tag Manager check (important):** GTM-TPFGF2VM already contains a Google Ads conversion tag (label `3LWsCKbShfcbEO3flOVC`).
    - Open GTM, find what triggers it, and make sure it does **not** also count leads; otherwise every lead counts twice.
    - If it is the old site's lead conversion, pause it after cutover and make the new `Website lead` action the primary goal.
@@ -126,8 +126,8 @@ Browser events the site sends to Meta: `PageView`, `ViewContent` (door views), `
    | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | Supabase project |
    | `REPLICATE_API_TOKEN` | Replicate (planner door removal) |
    | `GA4_MEASUREMENT_ID`, `GA4_API_SECRET` | Step 1.1 (`G-4CTB6N724J`) |
-   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | Step 2.1 (`AW-18607414142/<label>`) |
-   | `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | Optional phone conversion |
+   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | **Leave unset** (GTM owns Ads leads) |
+   | `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | **Leave unset** (GTM owns Ads phone clicks) |
    | `NEXT_PUBLIC_ENHANCED_CONVERSIONS` | `1` (Step 2.2) |
    | `NEXT_PUBLIC_LEAD_VALUE` | `0` until a value is approved |
    | `NEXT_PUBLIC_META_PIXEL_ID`, `META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` | Step 3 (pixel `854613723553225`) |
