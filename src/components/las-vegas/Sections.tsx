@@ -68,16 +68,25 @@ export function Hero() {
         <address className="lv-nap">
           <strong>{business.name}</strong>
           <span>
-            {business.street}, {business.city}, {business.region} {business.postalCode}
+            {business.street}, {business.city}, {business.region}{" "}
+            {business.postalCode}
           </span>
           <span>{business.hoursLabel}</span>
-          <a className="lv-nap-link" data-cta-location="landing_hero_directions" href={directionsUrl}>
+          <a
+            className="lv-nap-link"
+            data-cta-location="landing_hero_directions"
+            href={directionsUrl}
+          >
             Get directions
           </a>
         </address>
       </div>
       <figure className="lv-hero-figure">
-        <Photo image={heroImage} priority sizes="(max-width: 900px) 90vw, 440px" />
+        <Photo
+          image={heroImage}
+          priority
+          sizes="(max-width: 900px) 90vw, 440px"
+        />
       </figure>
     </section>
   );
@@ -98,15 +107,19 @@ export function DoorStyles() {
         <p className="lv-eyebrow">Door styles</p>
         <h2 id="lv-styles-h">Iron Entry Doors Designed for Your Home</h2>
         <p>
-          Start from a style you like. Glass, handle, finish, and size are chosen for your opening
-          and confirmed by the team before anything is built.
+          Start from a style you like. Glass, handle, finish, and size are
+          chosen for your opening and confirmed by the team before anything is
+          built.
         </p>
       </div>
       <ul className="lv-cards">
         {doorStyles.map((card) => (
           <li key={card.title}>
             <div className="lv-card-img">
-              <Photo image={card.image} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 280px" />
+              <Photo
+                image={card.image}
+                sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 280px"
+              />
               <span className="lv-tag">{card.tag}</span>
             </div>
             <h3>{card.title}</h3>
@@ -115,7 +128,11 @@ export function DoorStyles() {
         ))}
       </ul>
       <p className="lv-more">
-        <a className="lv-btn lv-btn-ghost" href="/gallery" data-cta-location="landing_styles_gallery">
+        <a
+          className="lv-btn lv-btn-ghost"
+          href="/gallery"
+          data-cta-location="landing_styles_gallery"
+        >
           Browse the gallery
         </a>
         <a
@@ -158,7 +175,10 @@ export function HowItWorks() {
       <div className="lv-intro">
         <p className="lv-eyebrow">How it works</p>
         <h2 id="lv-how-h">From Design to Delivery in Five Steps</h2>
-        <p>A person on the team confirms measurements and price. Nothing is built until you approve the drawing.</p>
+        <p>
+          A person on the team confirms measurements and price. Nothing is built
+          until you approve the drawing.
+        </p>
       </div>
       <ol className="lv-steps">
         {steps.map((step) => (
@@ -177,9 +197,10 @@ export function AreasServed() {
     <section className="lv-areas" aria-labelledby="lv-areas-h">
       <h2 id="lv-areas-h">Serving Greater Las Vegas From One Showroom</h2>
       <p>
-        Our showroom is a single location at {business.street} in {business.city}. We quote homes in
-        each community listed beside the map above. Requests outside greater Las Vegas are still
-        welcome and are followed up in a conversation with the team.
+        Our showroom is a single location at {business.street} in{" "}
+        {business.city}. We quote homes in each community listed beside the map
+        above. Requests outside greater Las Vegas are still welcome and are
+        followed up in a conversation with the team.
       </p>
     </section>
   );
@@ -192,22 +213,41 @@ export function Gallery() {
         <div className="lv-intro">
           <p className="lv-eyebrow">Gallery</p>
           <h2 id="lv-gallery-h">Iron Doors, Glass, and Hardware Up Close</h2>
-          <p>Photos of installed entries and display doors. See the project gallery for more finished homes.</p>
+          <p>
+            Photos of installed entries and display doors. See the project
+            gallery for more finished homes.
+          </p>
         </div>
-        <ul className="lv-gallery">
-          {galleryImages.map((image) => (
-            <li key={image.slug}>
-              <Photo image={image} sizes="(max-width: 700px) 45vw, (max-width: 1100px) 30vw, 260px" />
-            </li>
-          ))}
-        </ul>
-        <div className="lv-clips">
-          {clips.map((clip) => (
-            <LazyClip className="lv-clip" height={clip.height} key={clip.src} label={clip.label} src={clip.src} width={clip.width} />
-          ))}
+        <div className="lv-media">
+          <ul className="lv-gallery">
+            {galleryImages.map((image) => (
+              <li key={image.slug}>
+                <Photo
+                  image={image}
+                  sizes="(max-width: 700px) 45vw, (max-width: 1100px) 30vw, 260px"
+                />
+              </li>
+            ))}
+          </ul>
+          <div className="lv-clips">
+            {clips.map((clip) => (
+              <LazyClip
+                className="lv-clip"
+                height={clip.height}
+                key={clip.src}
+                label={clip.label}
+                src={clip.src}
+                width={clip.width}
+              />
+            ))}
+          </div>
         </div>
         <p className="lv-more">
-          <a className="lv-btn lv-btn-ghost" href="/projects" data-cta-location="landing_gallery_projects">
+          <a
+            className="lv-btn lv-btn-ghost"
+            href="/projects"
+            data-cta-location="landing_gallery_projects"
+          >
             See finished projects
           </a>
         </p>
@@ -221,8 +261,9 @@ export function FinalCta() {
     <section className="lv-final" aria-labelledby="lv-final-h">
       <h2 id="lv-final-h">Ready to Plan Your Iron Door?</h2>
       <p>
-        Tell us about your entry and we will prepare a personalized quote with expert guidance. Or
-        stop by the showroom at {business.street}, {business.city}, {business.region} {business.postalCode}.
+        Tell us about your entry and we will prepare a personalized quote with
+        expert guidance. Or stop by the showroom at {business.street},{" "}
+        {business.city}, {business.region} {business.postalCode}.
       </p>
       <div className="lv-actions lv-actions-center">
         <a

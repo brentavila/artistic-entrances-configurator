@@ -384,10 +384,17 @@
 
 /* ---------- Gallery ---------- */
 
+.lv-media {
+  align-items: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
 .lv-gallery {
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -403,8 +410,6 @@
   display: grid;
   gap: 14px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 14px auto 0;
-  max-width: 640px;
 }
 
 .lv-clip {
@@ -450,8 +455,14 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .lv-gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .lv-media {
+    grid-template-columns: 1fr;
+  }
+
+  .lv-clips {
+    margin: 0 auto;
+    max-width: 640px;
+    width: 100%;
   }
 }
 
@@ -500,6 +511,10 @@
   .lv-clips {
     grid-template-columns: 1fr;
     max-width: 360px;
+  }
+
+  .lv-gallery {
+    gap: 10px;
   }
 
   .lv-page ~ footer {
