@@ -1,26 +1,23 @@
-import { business, serviceCities } from "@/lib/business";
+import { business } from "@/lib/business";
 import { heroImage, lvCapsule } from "@/content/las-vegas";
-import { localBusinessSchema } from "@/lib/seo";
 
-const cityTypes = new Set(["Las Vegas", "Henderson", "North Las Vegas", "Boulder City"]);
-
-/** Same entity as the site-wide schema, with page-level detail added on top. */
-export function lasVegasBusinessSchema() {
-  const base = localBusinessSchema();
+/**
+ * Page-level node only. The business entity itself (address, phone, areaServed,
+ * hasMap, logo) is emitted once site-wide by siteGraphSchema() in the layout,
+ * so this page points at it by @id instead of repeating it.
+ */
+export function lasVegasPageSchema() {
+  const url = `${business.siteUrl}/las-vegas-iron-doors`;
   return {
-    ...base,
-    "@id": `${business.siteUrl}/#business`,
-    url: `${business.siteUrl}/las-vegas-iron-doors`,
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: "Custom Iron Doors in Las Vegas, NV",
     description: lvCapsule,
-    logo: `${business.siteUrl}/brand/logo-horizontal.png`,
-    image: [
-      `${business.siteUrl}${heroImage.srcLarge}`,
-      `${business.siteUrl}/media/doors/full/website-images-1.webp`,
-    ],
-    areaServed: serviceCities.map((name) => ({
-      "@type": cityTypes.has(name) ? "City" : "Place",
-      name,
-      containedInPlace: { "@type": "State", name: business.regionName },
-    })),
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${business.siteUrl}/#website` },
+    about: { "@id": `${business.siteUrl}/#business` },
+    primaryImageOfPage: `${business.siteUrl}${heroImage.srcLarge}`,
   };
 }

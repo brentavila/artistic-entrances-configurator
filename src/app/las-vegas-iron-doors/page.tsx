@@ -15,7 +15,7 @@ import {
   WhyIron,
 } from "@/components/las-vegas/Sections";
 import { StickyBar } from "@/components/las-vegas/StickyBar";
-import { lasVegasBusinessSchema } from "@/components/las-vegas/schema";
+import { lasVegasPageSchema } from "@/components/las-vegas/schema";
 import { lvDescription, lvFullTitle, lvTitle } from "@/content/las-vegas";
 import { lasVegasFaqs } from "@/content/faqs";
 import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/seo";
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 export default function LasVegasPage() {
   return (
     <main className="lv-page">
-      <JsonLd data={lasVegasBusinessSchema()} />
+      <JsonLd data={lasVegasPageSchema()} />
       <JsonLd data={faqSchema(lasVegasFaqs)} />
       <JsonLd
         data={breadcrumbSchema([

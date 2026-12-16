@@ -26,23 +26,12 @@ export const metadata = pageMetadata({
 const aboutSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
+  "@id": `${business.siteUrl}/about#webpage`,
   name: "About Artistic Entrances",
   url: `${business.siteUrl}/about`,
-  mainEntity: {
-    "@type": "HomeAndConstructionBusiness",
-    name: business.name,
-    url: business.siteUrl,
-    telephone: business.phoneTel,
-    email: business.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: business.street,
-      addressLocality: business.city,
-      addressRegion: business.region,
-      postalCode: business.postalCode,
-      addressCountry: business.country,
-    },
-  },
+  isPartOf: { "@id": `${business.siteUrl}/#website` },
+  about: { "@id": `${business.siteUrl}/#business` },
+  mainEntity: { "@id": `${business.siteUrl}/#business` },
 };
 
 export default function AboutPage() {
