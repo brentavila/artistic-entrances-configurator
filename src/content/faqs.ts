@@ -49,22 +49,71 @@ export const designFaqs: Faq[] = [
 
 export const lasVegasFaqs: Faq[] = [
   {
-    question: "Which Las Vegas neighborhoods do you serve?",
-    answer: `Artistic Entrances serves ${cityList}. Use your ZIP code on the quote form. Greater Las Vegas requests are eligible for a door mockup. Addresses outside that area are still accepted and are handled in a conversation.`,
-  },
-  {
-    question: "Where is the Artistic Entrances showroom?",
-    answer: `The showroom is at ${business.street}, ${business.city}, ${business.region} ${business.postalCode}. Hours are ${business.hoursLabel}. The direct line is ${business.phoneDisplay}.`,
-  },
-  {
-    question: "Can you work with a Las Vegas builder or architect?",
+    question: "What is a custom iron door, and how is it different from a security door?",
     answer:
-      "Yes. Homeowners, contractors, and builders can send a door design, plans, or a photo of the current entry. The team reviews swing, threshold, hardware prep, glass, and finish before production.",
+      "A custom iron entry door replaces your existing front door. A security door is a second door mounted in front of the one you already have. Artistic Entrances makes iron entry doors designed for your opening, with glass, handle, and finish chosen by you. The team confirms any screen option in your quote.",
   },
   {
-    question: "How long does a custom iron door take in Las Vegas?",
+    question: "How much does a custom iron front door cost in Las Vegas?",
     answer:
-      "After you approve the drawing, a custom door usually takes 8 to 16 weeks. Doors that are already built can be browsed at artisticentrances.shop. Artistic Entrances confirms the timeline for your opening when the quote is prepared.",
+      "The cost depends on the opening size, single or double doors, glass, handle, finish, and whether you want delivery or installation. Artistic Entrances prepares a personalized quote after reviewing those details, and the showroom confirms measurements and price before anything is built. Call or request a quote to start.",
+  },
+  {
+    question: "How long does it take to get a custom iron door?",
+    answer:
+      "After you approve the drawing, a custom door usually takes 8 to 16 weeks. The timeline for your opening is confirmed when your quote is prepared. Doors that are already built can be browsed at artisticentrances.shop.",
+  },
+  {
+    question: "Do you install iron doors in Las Vegas and Henderson?",
+    answer: `White-glove delivery and professional installation are available by request for homes in ${cityList}. Ask for it when you request your quote, and the team confirms the details for your project. Projects outside greater Las Vegas can still be submitted.`,
+  },
+  {
+    question: "Where is your Las Vegas iron door showroom, and what are your hours?",
+    answer: `The showroom is at ${business.street}, ${business.city}, ${business.region} ${business.postalCode}. Hours are ${business.hoursLabel}. Call ${business.phoneDisplay} if you would like to confirm a time before you visit.`,
+  },
+  {
+    question: "Are iron doors a good choice for the Las Vegas heat?",
+    answer:
+      "They can be, because performance depends on how the door is built and where it faces. Metal conducts heat, so glass, insulation, finish, and seals all matter. The published specification lists dual-pane tempered glass and two layers of insulation. Tell the team which way your entry faces and they will guide the choices.",
+  },
+  {
+    question: "Are iron doors secure?",
+    answer:
+      "Iron entry doors are built from steel, and the published specification lists heavy 12-gauge steel with high-security lock hardware. Glass and hardware choices affect security too. The team reviews swing, threshold, hardware prep, and your selections with you before production.",
+  },
+  {
+    question: "Do iron doors rust, and how do I care for one?",
+    answer:
+      "The steel is finished with spray paint, and some designs add an aluminum skin for weather resistance. Care depends on the finish you choose, so ask the team for guidance when your quote is prepared. A five-year warranty covers manufacturing defects.",
+  },
+  {
+    question: "Can I choose a single or double door, with glass or an arched top?",
+    answer:
+      "Yes. The gallery shows single and double doors, arched tops, transoms, sidelights, and pivot designs, and sizes are made for your opening. The team confirms which glass and configuration can be built for the door you choose, based on your measurements.",
+  },
+  {
+    question: "What does the process look like from quote to installation?",
+    answer:
+      "You choose a door, record glass, handle, and finish in the design form, and the team contacts you about measurements and pricing. You approve the drawing before anything is built. Production follows, then delivery. Professional installation is available by request.",
+  },
+  {
+    question: "What warranty comes with your iron doors?",
+    answer:
+      "A five-year warranty covers manufacturing defects. Ask the team how it applies to your door, finish, and hardware when your quote is prepared, so the terms for your project are clear before you approve the drawing.",
+  },
+  {
+    question: "Can I customize the glass, handle, and finish?",
+    answer:
+      "Yes. You can choose clear, frosted, rain, or Aquatex glass, plus the handle, finish, lock, screen, sidelights, and jamb. The design preview illustrates the glass and finish on the catalog photo of the door. The team confirms your choices can be built before production.",
+  },
+  {
+    question: "Which areas do you serve besides Las Vegas?",
+    answer: `Artistic Entrances serves ${cityList}. The showroom is one location at ${business.street} in Las Vegas. Greater Las Vegas requests are eligible for a door mockup, and addresses outside that area are handled in a conversation.`,
+  },
+  {
+    question: "Do I need a permit or HOA approval for a new iron front door?",
+    answer:
+      "Requirements vary by city and community, so check with your local building department and your HOA before you order. Bring any rules you have to your quote conversation, along with plans or a photo of your current entry, and the team will plan the door around them.",
   },
 ];
 
@@ -155,6 +204,25 @@ export const aboutFaqs: Faq[] = [
     question: "How does a project start?",
     answer:
       "Start with the gallery, request the catalog, or design a door and send a quote request. Have a rough opening size or plans ready when the team calls.",
+  },
+  {
+    question: "How long does a custom door take?",
+    answer:
+      "Production usually runs 8 to 16 weeks after you approve the drawing. The showroom confirms measurements and price before anything is built.",
+  },
+  {
+    question: "What glass is available?",
+    answer:
+      "Clear, frosted, rain, and Aquatex glass are the standard choices. Dual-pane tempered glass is standard, and triple-pane hurricane impact glass is available when the opening needs it.",
+  },
+  {
+    question: "Is there a warranty?",
+    answer: "A five-year warranty covers manufacturing defects.",
+  },
+  {
+    question: "Does Artistic Entrances install the doors?",
+    answer:
+      "Have the door installed by a professional, and leave about an inch and a half of clearance so it swings freely. The team confirms delivery and installation options for each Las Vegas project when you request a quote.",
   },
 ];
 
