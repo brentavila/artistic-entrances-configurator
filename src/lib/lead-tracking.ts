@@ -5,7 +5,7 @@
  * trimmed and capped, and anything that should match the catalog is checked
  * against it, so an odd analytics field can never cost us a lead.
  */
-import { catalog } from "@/lib/catalog";
+import { catalog } from "./catalog";
 
 export const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid", "fbclid", "msclkid"] as const;
 type ClickIdKey = (typeof CLICK_ID_KEYS)[number];

@@ -12,7 +12,7 @@ Step-by-step for moving the domain to the new site and making attribution and co
 | Email sending (GHL / Mailgun) | SPF TXT includes `spf.leadconnectorhq.com` and `mailgun.org` | **Do not touch** |
 | Google verification | Two `google-site-verification` TXT records | **Do not touch** |
 | Shopify store | `artisticentrances.shop` (Shopify) | Add tracking only |
-| Tag Manager | GTM-TPFGF2VM loads GA4 `G-4CTB6N724J` and Google Ads `AW-17928892397` | Keep |
+| Tag Manager | GTM-TPFGF2VM loads GA4 `G-4CTB6N724J` and Google Ads `AW-18607414142` | Keep. Pause old Meta Custom HTML + /thank-you tags (see `docs/tracking.md`) |
 
 The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. The new site permanently redirects the last two to `/privacy`.
 
@@ -41,7 +41,7 @@ The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. 
    - Do **not** mark `lead_received`. It is the server-side backup used for reconciliation; marking both would count every lead twice.
 7. **Admin → Data retention:** set event data to **14 months**.
 8. **Admin → Product links:**
-   - Link **Google Ads** (account with `AW-17928892397`).
+   - Link **Google Ads** (account with `AW-18607414142`).
    - Link **Search Console** (after Phase 4).
    - Link **BigQuery** with daily export. It is free at this volume and keeps raw data forever.
 9. Optional cleanup: my test traffic used `utm_source=conductor_test`. Exclude it in Explorations.
@@ -49,9 +49,9 @@ The old site has only three URLs: `/`, `/privacy-policy`, `/terms-of-services`. 
 ### 2. Google Ads
 
 1. **Goals → Conversions → New conversion action → Website**. Category *Submit lead form*, name `Website lead`, Count *One*, value *use the same value for each conversion* (an average job value is fine, or 0).
-   - Under **Tag setup → Use Google tag**, copy the "send to" value (`AW-17928892397/XXXXXXXX`) into Vercel as `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO`.
-   - The site fires it on each lead with the lead's event id as `transaction_id`, so a lead is never counted twice.
-2. **Enhanced conversions for leads.** In the conversion action settings, turn on enhanced conversions (method: Google tag), then set `NEXT_PUBLIC_ENHANCED_CONVERSIONS=1` in Vercel. The privacy page already discloses this.
+   - Fire it from GTM on the `generate_lead` dataLayer event (`event_id` as transaction ID, `user_data` for enhanced conversions).
+   - Leave `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` **unset** in Vercel so the site does not fire a second conversion.
+2. **Enhanced conversions for leads.** In the conversion action settings, turn on enhanced conversions. GTM reads `user_data` from the `generate_lead` event. The privacy page already discloses this.
 3. **Tag Manager check (important):** GTM-TPFGF2VM already contains a Google Ads conversion tag (label `3LWsCKbShfcbEO3flOVC`).
    - Open GTM, find what triggers it, and make sure it does **not** also count leads; otherwise every lead counts twice.
    - If it is the old site's lead conversion, pause it after cutover and make the new `Website lead` action the primary goal.
@@ -85,8 +85,9 @@ Browser events the site sends to Meta: `PageView`, `ViewContent` (door views), `
    - Create a pool for website visitors with about 4–6 local 725/702 numbers.
    - Set the *swap number* to the showroom number exactly as the site shows it: `(725) 302-1391`.
    - Forward to the showroom line.
-   - Copy the pool script URL (the one ending `number_pool.js`) into Vercel as `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC`. The site also loads GoHighLevel's `user_session.js` automatically, which GHL's instructions require alongside it.
-   - The site loads it on every page; each visitor sees a pool number, and the call lands in GHL with that visitor's source.
+   - The Google Ads number-pool script is hardcoded in `src/components/CallTracking.tsx` and loads on every page with `user_session.js`.
+   - For a second pool (not the Google Ads one), copy that pool's `number_pool.js` URL into Vercel as `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC`. The same URL as the Google Ads pool is ignored so the script is not loaded twice.
+   - Eligible visitors see a pool number, and the call lands in GHL with that visitor's source.
    - If GHL gives you a code snippet instead of a single URL, send it to me and I'll wire it in exactly as given.
 2. **Static tracking numbers** (one per channel), shown only in that channel:
    - Google Business Profile
@@ -124,11 +125,13 @@ Browser events the site sends to Meta: `PageView`, `ViewContent` (door views), `
    | `N8N_QUOTE_WEBHOOK_URL`, `N8N_QUOTE_WEBHOOK_TOKEN` *or* `GHL_PRIVATE_INTEGRATION_TOKEN`, `GHL_LOCATION_ID` | Step 4.6 |
    | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` | Supabase project |
    | `REPLICATE_API_TOKEN` | Replicate (planner door removal) |
-   | `GA4_API_SECRET` | Step 1.1 |
-   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | Step 2.1 |
+   | `GA4_MEASUREMENT_ID`, `GA4_API_SECRET` | Step 1.1 (`G-4CTB6N724J`) |
+   | `NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO` | **Leave unset** (GTM owns Ads leads) |
+   | `NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO` | **Leave unset** (GTM owns Ads phone clicks) |
    | `NEXT_PUBLIC_ENHANCED_CONVERSIONS` | `1` (Step 2.2) |
-   | `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` | Step 3 |
-   | `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC` | Step 4.1 |
+   | `NEXT_PUBLIC_LEAD_VALUE` | `0` until a value is approved |
+   | `NEXT_PUBLIC_META_PIXEL_ID`, `META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN` | Step 3 (pixel `854613723553225`) |
+   | `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC` | Optional extra pool (Step 4.1); Google Ads pool is in code |
    | `GHL_FIELD_*` (optional) | GHL custom field ids |
 
    `NEXT_PUBLIC_` values are built into the page, so **redeploy after changing them**.
@@ -200,6 +203,7 @@ If `lead_received` is far below the GHL count, check the Vercel logs for `[conve
 
 - `src/lib/analytics.ts`: every browser event, the Meta event mapping, and the Google Ads lead conversion.
 - `src/lib/server-conversions.ts`: Meta Conversions API and the GA4 Measurement Protocol, sent after the lead reaches the CRM.
-- `src/components/MetaPixel.tsx`, `src/components/CallTracking.tsx`: the pixel and the GHL number pool script, each off until its env variable is set.
+- `src/components/MetaPixel.tsx`: the pixel, off until `NEXT_PUBLIC_META_PIXEL_ID` is set.
+- `src/components/CallTracking.tsx`: the Google Ads GHL number pool (always on) plus an optional extra pool from `NEXT_PUBLIC_GHL_CALL_TRACKING_SRC`.
 - `src/app/api/quote/route.ts`: lead validation, CRM delivery, then the server conversions.
 - `docs/analytics.md`: the event dictionary.

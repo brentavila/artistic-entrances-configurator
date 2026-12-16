@@ -1,4 +1,4 @@
-import catalogData from "@/data/catalog.json";
+import catalogData from "../data/catalog.json" with { type: "json" };
 
 export type Door = (typeof catalogData.doors)[number];
 export type GlassOption = (typeof catalogData.glass)[number];

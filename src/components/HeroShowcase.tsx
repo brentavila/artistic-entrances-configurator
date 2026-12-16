@@ -28,7 +28,11 @@ const data = heroData.layouts as Record<
 const INTRO = [0, 0.34] as const; // copy eases away, camera pushes in
 const REVEAL = [0.2, 0.48] as const; // gold line wipes in the new door
 const UI = [0.4, 0.62] as const; // cards and door details slide in
-const INTERACTIVE_P = 0.66; // where the arrows and toggle scroll to
+/* Time-driven reveal that plays once per page load, so nobody has to scroll. */
+const AUTO_DELAY = 1300; // ms after the hero image has loaded
+const AUTO_MS = 1200; // length of the gold-line wipe
+const AUTO_FALLBACK = 4000; // start anyway if the image never reports in
+let autoRevealSeen = false;
 const HEADER = 78;
 
 const clamp01 = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
@@ -69,7 +73,7 @@ function DoorIcon({ layout }: { layout: Layout }) {
 
 function Chevron({ dir }: { dir: -1 | 1 }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
       <path
         d={dir < 0 ? "M14.5 5.5 8 12l6.5 6.5" : "M9.5 5.5 16 12l-6.5 6.5"}
         fill="none"
@@ -110,6 +114,10 @@ export function HeroShowcase() {
   }, []);
   const [motion, setMotion] = useState(true);
   const [uiOn, setUiOn] = useState(false);
+  const [ctlOn, setCtlOn] = useState(false);
+  const [used, setUsed] = useState({ arrows: false, layout: false });
+  const autoRef = useRef<{ loaded: () => void } | null>(null);
+  const singlePlateRef = useRef<HTMLImageElement>(null);
   const [copyOn, setCopyOn] = useState(true);
   const [announce, setAnnounce] = useState("");
 
@@ -127,6 +135,14 @@ export function HeroShowcase() {
     let frame = 0;
     let lastUi = false;
     let lastCopy = true;
+    let lastCtl = false;
+    // Auto reveal: 0 to 1 over AUTO_MS. 1 means done, skipped, or already seen.
+    let auto = autoRevealSeen ? 1 : 0;
+    let autoTimer = 0;
+    let autoFallback = 0;
+    let autoFrame = 0;
+    let autoStart = 0;
+    let autoPlaying = false;
 
     // The sticky site header wraps to two rows on narrow phones, so its real
     // height is measured and handed to the CSS (78 px is only the default).
@@ -152,16 +168,25 @@ export function HeroShowcase() {
       const total = trackEl.offsetHeight - stage.offsetHeight;
       const p = total > 0 ? clamp01((headerRef.current - rect.top) / total) : 0;
       progressRef.current = p;
-      const reveal = phase(p, REVEAL);
+      // The scroll wipe and the timed wipe share one reveal: whichever is
+      // further along wins, so neither can undo the other or make it jump.
+      const reveal = Math.max(ease(auto), phase(p, REVEAL));
       const ui = phase(p, UI);
       const intro = phase(p, INTRO);
+      const ctl = Math.max(clamp01((auto - 0.7) / 0.3), ui);
+      root.style.setProperty("--ctl", ctl.toFixed(3));
       root.style.setProperty("--p", p.toFixed(4));
       root.style.setProperty("--intro", intro.toFixed(4));
       root.style.setProperty("--reveal", reveal.toFixed(4));
       root.style.setProperty("--ui", ui.toFixed(4));
       root.style.setProperty("--wipe", Math.min(1, reveal * 10, (1 - reveal) * 10).toFixed(3));
       const nextUi = ui > 0.5;
+      const nextCtl = ctl > 0.5;
       const nextCopy = intro < 0.6;
+      if (nextCtl !== lastCtl) {
+        lastCtl = nextCtl;
+        setCtlOn(nextCtl);
+      }
       if (nextUi !== lastUi) {
         lastUi = nextUi;
         setUiOn(nextUi);
@@ -175,15 +200,69 @@ export function HeroShowcase() {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(write);
     };
+    const stopAuto = () => {
+      window.clearTimeout(autoTimer);
+      window.clearTimeout(autoFallback);
+      if (autoFrame) cancelAnimationFrame(autoFrame);
+      autoFrame = 0;
+      autoTimer = 0;
+      autoFallback = 0;
+    };
+    // Any scroll or touch before the reveal is done jumps to the revealed state.
+    const skipAuto = () => {
+      if (auto >= 1 && !autoPlaying) return;
+      stopAuto();
+      autoPlaying = false;
+      auto = 1;
+      autoRevealSeen = true;
+      schedule();
+    };
+    const tick = (now: number) => {
+      autoFrame = 0;
+      auto = clamp01((now - autoStart) / AUTO_MS);
+      if (auto >= 1) {
+        autoPlaying = false;
+        autoRevealSeen = true;
+      } else {
+        autoFrame = requestAnimationFrame(tick);
+      }
+      write();
+    };
+    const playAuto = () => {
+      autoTimer = 0;
+      if (auto >= 1 || autoPlaying || !motionRef.current) return;
+      if (progressRef.current > 0.01 || window.scrollY > 8) {
+        skipAuto();
+        return;
+      }
+      autoPlaying = true;
+      autoRevealSeen = true;
+      autoStart = performance.now();
+      track("hero_auto_reveal", { delay_ms: AUTO_DELAY, duration_ms: AUTO_MS });
+      autoFrame = requestAnimationFrame(tick);
+    };
+    const armAuto = () => {
+      if (auto >= 1 || autoPlaying || autoTimer || !motionRef.current) return;
+      autoTimer = window.setTimeout(playAuto, AUTO_DELAY);
+    };
+    autoRef.current = { loaded: armAuto };
+    const img = singlePlateRef.current;
+    if (img?.complete && img.naturalWidth > 0) armAuto();
+    autoFallback = window.setTimeout(armAuto, AUTO_FALLBACK);
+    const interactionEvents = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
+    for (const name of interactionEvents) window.addEventListener(name, skipAuto, { passive: true });
+
     const applyMode = () => {
       const reduced = query.matches;
       motionRef.current = !reduced;
       setMotion(!reduced);
       if (reduced) {
-        for (const name of ["--p", "--intro", "--reveal", "--ui", "--wipe"]) {
+        stopAuto();
+        for (const name of ["--p", "--intro", "--reveal", "--ui", "--wipe", "--ctl"]) {
           root.style.removeProperty(name);
         }
         lastUi = true;
+        setCtlOn(true);
         lastCopy = true;
         setUiOn(true);
         setCopyOn(true);
@@ -192,6 +271,7 @@ export function HeroShowcase() {
         lastCopy = true;
         setUiOn(false);
         setCopyOn(true);
+        armAuto();
         schedule();
       }
     };
@@ -201,22 +281,14 @@ export function HeroShowcase() {
     query.addEventListener("change", applyMode);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      stopAuto();
+      autoRef.current = null;
+      for (const name of interactionEvents) window.removeEventListener(name, skipAuto);
       headerObserver?.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       query.removeEventListener("change", applyMode);
     };
-  }, []);
-
-  /** Before the switcher is up, a control first scrolls the visitor to it. */
-  const ensureInteractive = useCallback(() => {
-    const trackEl = trackRef.current;
-    const stage = stageRef.current;
-    if (!motionRef.current || !trackEl || !stage) return;
-    if (progressRef.current >= UI[1] - 0.02) return;
-    const total = trackEl.offsetHeight - stage.offsetHeight;
-    const top = trackEl.getBoundingClientRect().top + window.scrollY - headerRef.current;
-    window.scrollTo({ top: top + total * INTERACTIVE_P, behavior: "smooth" });
   }, []);
 
   /* ---------------- door changes ---------------- */
@@ -226,10 +298,10 @@ export function HeroShowcase() {
       const list = data[layout].doors;
       const next = wrap(target, list.length);
       const current = indices[layout];
-      ensureInteractive();
       if (next === current) return;
       const step = direction ?? (next > current ? 1 : -1);
       setDir(step);
+      setUsed((value) => (value.arrows ? value : { ...value, arrows: true }));
       setLeaving({ layout, door: list[current], dir: step, key: Date.now() });
       window.clearTimeout(leaveTimer.current);
       leaveTimer.current = window.setTimeout(() => setLeaving(null), 700);
@@ -241,7 +313,7 @@ export function HeroShowcase() {
       viewDoor(heroDoor(list[next], layout), { listId: HERO_LIST.id, listName: HERO_LIST.name, index: next });
       track("hero_door_change", { door_id: list[next].id, layout, method });
     },
-    [ensureInteractive, indices, layout],
+    [indices, layout],
   );
   const step = useCallback(
     (delta: number, method: Method) => goTo(indices[layout] + delta, method, delta > 0 ? 1 : -1),
@@ -249,7 +321,7 @@ export function HeroShowcase() {
   );
 
   const chooseLayout = (next: Layout) => {
-    ensureInteractive();
+    setUsed((value) => (value.layout ? value : { ...value, layout: true }));
     if (next === layout) return;
     if (next === "double") setDoubleReady(true);
     setLeaving(null);
@@ -396,7 +468,9 @@ export function HeroShowcase() {
           }
           fetchPriority={which === "single" ? "high" : "auto"}
           loading="eager"
-          onLoad={which === "double" ? () => setDoubleLoaded(true) : undefined}
+          ref={which === "single" ? singlePlateRef : undefined}
+          onLoad={which === "double" ? () => setDoubleLoaded(true) : () => autoRef.current?.loaded()}
+          onError={which === "single" ? () => autoRef.current?.loaded() : undefined}
           decoding="async"
           draggable={false}
         />
@@ -462,11 +536,13 @@ export function HeroShowcase() {
       className="hx"
       data-layout={layout}
       data-motion={motion ? "on" : "off"}
+      data-used-arrows={used.arrows}
+      data-used-layout={used.layout}
       aria-labelledby="hx-title"
     >
       <style>{`@media (prefers-reduced-motion: reduce) {${HERO_STATIC_CSS}}`}</style>
       <noscript>
-        <style>{`${HERO_STATIC_CSS} .hx .hx-nav, .hx .hx-pill, .hx .hx-info, .hx .hx-rail { display: none; }`}</style>
+        <style>{`${HERO_STATIC_CSS} .hx .hx-nav, .hx .hx-layout, .hx .hx-info, .hx .hx-rail { display: none; }`}</style>
       </noscript>
       <div className="hx-track" ref={trackRef}>
         <div
@@ -522,7 +598,7 @@ export function HeroShowcase() {
               })}
             </div>
 
-            <div className="hx-nav">
+            <div className="hx-nav" inert={!ctlOn}>
               <button type="button" className="hx-arrow" data-dir="prev" onClick={() => step(-1, "button")}>
                 <Chevron dir={-1} />
                 <span className="hx-sr">Previous door</span>
@@ -531,21 +607,29 @@ export function HeroShowcase() {
                 <Chevron dir={1} />
                 <span className="hx-sr">Next door</span>
               </button>
+              <p className="hx-tip hx-tip-arrows" aria-hidden="true">
+                Tap the arrows to see more doors
+              </p>
             </div>
 
-            <div className="hx-pill" role="group" aria-label="Door layout">
-              {LAYOUTS.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  aria-pressed={layout === item}
-                  onClick={() => chooseLayout(item)}
-                >
-                  <DoorIcon layout={item} />
-                  <span>{item === "single" ? "Single" : "Double"}</span>
-                  <span className="hx-sr"> door</span>
-                </button>
-              ))}
+            <div className="hx-layout" inert={!ctlOn}>
+              <p className="hx-tip hx-tip-layout" aria-hidden="true">
+                Try a double door
+              </p>
+              <div className="hx-pill" role="group" aria-label="Door layout">
+                {LAYOUTS.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={layout === item}
+                    onClick={() => chooseLayout(item)}
+                  >
+                    <DoorIcon layout={item} />
+                    <span>{item === "single" ? "Single" : "Double"}</span>
+                    <span className="hx-sr"> door</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -572,8 +656,10 @@ export function HeroShowcase() {
           </div>
 
           <div className="hx-cue" aria-hidden="true">
-            <span>Scroll to change the door</span>
-            <i />
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path d="M5.5 9.5 12 16l6.5-6.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
 
           <div className="hx-rail" ref={railRef} inert={!uiOn}>

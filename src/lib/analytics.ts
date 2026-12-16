@@ -9,12 +9,27 @@
  *     that GTM already loads delivers to GA4. No second gtag.js script.
  */
 import { attributionFields, deviceClass, gaIds, visitCount } from "./attribution";
+import {
+  buildFbc,
+  compactUserData,
+  formTypeFor,
+  ga4MeasurementId,
+  isShopUrl,
+  LEAD_CURRENCY,
+  leadValue,
+  toE164,
+  withLeadUserData,
+} from "./conversions";
 import { interestFields, recordInterest } from "./interest";
+import { serviceAreaForZip } from "./service-area";
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
-    fbq?: (...args: unknown[]) => void;
+    fbq?: ((...args: unknown[]) => void) & {
+      instance?: { pixelsByID?: Record<string, unknown> };
+    };
+    __aeMetaPixelId?: string;
   }
 }
 
@@ -23,10 +38,13 @@ function layer(): unknown[] {
   return window.dataLayer;
 }
 
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-4CTB6N724J";
+export const GA4_ID = ga4MeasurementId();
 const ENHANCED_CONVERSIONS = process.env.NEXT_PUBLIC_ENHANCED_CONVERSIONS === "1";
-/** Google Ads lead conversion, "AW-17928892397/<label>". Off when empty. */
+/** Site-side Ads lead conversion. Must stay empty — GTM owns Ads conversions. */
 const ADS_LEAD_SEND_TO = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_SEND_TO ?? "";
+/** Site-side Ads phone conversion. Must stay empty — GTM owns Ads conversions. */
+const ADS_PHONE_SEND_TO = process.env.NEXT_PUBLIC_GOOGLE_ADS_PHONE_SEND_TO ?? "";
+const META_EVENT_IDS = new Set(["view_item", "generate_lead", "contact_click"]);
 
 /** GA4 event -> Meta standard event. Lead carries the shared event id for CAPI dedup. */
 const META_EVENTS: Record<string, string> = {
@@ -138,17 +156,29 @@ function gtag(..._args: unknown[]) {
 export function track(name: string, params: Params = {}) {
   try {
     if (typeof window === "undefined") return;
-    const base: Params = { page_type: currentPageType(), ...params };
+    const userData = params.user_data;
+    const rest = { ...params };
+    delete rest.user_data;
+    const base: Params = { page_type: currentPageType(), ...rest };
+    if (META_EVENT_IDS.has(name) && !base.event_id) base.event_id = newEventId();
     const items = base.items;
+    const layerEvent = withLeadUserData(
+      name,
+      { event: name, ...base },
+      name === "generate_lead" && userData && typeof userData === "object"
+        ? (userData as ReturnType<typeof compactUserData>)
+        : undefined,
+    );
     if (Array.isArray(items)) {
       const ecommerce: Params = { items };
       if (base.value !== undefined) ecommerce.value = base.value;
       if (base.currency !== undefined) ecommerce.currency = base.currency;
       layer().push({ ecommerce: null });
-      layer().push({ event: name, ...base, ecommerce });
+      layer().push({ ...layerEvent, ecommerce });
     } else {
-      layer().push({ event: name, ...base });
+      layer().push(layerEvent);
     }
+    // GA4 and Meta do not get raw user_data. GTM reads it from the dataLayer object.
     gtag("event", name, { ...base, send_to: GA4_ID });
     sendToMeta(name, base);
   } catch {
@@ -253,7 +283,11 @@ export function selectDoor(door: DoorLike, list?: DoorList, opts: DoorOpts = {})
 }
 
 export function viewDoor(door: DoorLike, opts: DoorOpts = {}) {
-  track("view_item", { ...stage(opts, "consider"), items: [doorItem(door, opts)] });
+  track("view_item", {
+    event_id: newEventId(),
+    ...stage(opts, "consider"),
+    items: [doorItem(door, opts)],
+  });
   if (opts.interest !== false) recordInterest("view", door, interestOpts(opts));
 }
 
@@ -287,27 +321,40 @@ export function leadSubmitted(input: {
   /** Only used when NEXT_PUBLIC_ENHANCED_CONVERSIONS is "1". */
   email?: string;
   phone?: string;
+  firstName?: string;
+  lastName?: string;
+  zip?: string;
+  serviceArea?: string;
 }) {
   try {
     if (typeof window === "undefined") return;
-    if (ENHANCED_CONVERSIONS && (input.email || input.phone)) {
-      gtag("set", "user_data", clean({ email: input.email, phone_number: input.phone }));
-    }
-    const value = input.value ?? 0;
+    const value = input.value ?? leadValue();
+    const formType = formTypeFor(input.leadType);
+    const serviceArea =
+      input.serviceArea ||
+      (input.zip ? serviceAreaForZip(input.zip).label : "");
+    const user_data = compactUserData(input);
+    setEnhancedUserData(user_data);
+    // GTM owns Google Ads conversions. These send_to tags stay inert unless
+    // the env vars are set — they must remain empty to avoid double counting.
     if (ADS_LEAD_SEND_TO) {
-      // transaction_id lets Google Ads drop a duplicate of the same lead.
       gtag("event", "conversion", clean({
         send_to: ADS_LEAD_SEND_TO,
         value,
-        currency: "USD",
+        currency: LEAD_CURRENCY,
         transaction_id: input.eventId,
       }));
     }
     track("generate_lead", {
       lead_type: input.leadType,
+      form_type: formType,
       event_id: input.eventId,
-      currency: "USD",
+      currency: LEAD_CURRENCY,
       value,
+      lead_value: value,
+      service_area: serviceArea || undefined,
+      transaction_id: input.eventId,
+      ...(user_data ? { user_data } : {}),
       ...stage(input.opts, "lead"),
       ...(input.door ? { items: [doorItem(input.door, input.opts)] } : {}),
     });
@@ -315,6 +362,11 @@ export function leadSubmitted(input: {
   } catch {
     /* never throw */
   }
+}
+
+function setEnhancedUserData(user_data: ReturnType<typeof compactUserData>) {
+  if (!ENHANCED_CONVERSIONS || !user_data) return;
+  gtag("set", "user_data", user_data);
 }
 
 /* ---------- Custom events ---------- */
@@ -339,6 +391,12 @@ export function trackOption(optionType: OptionType, optionId: string, door?: Doo
 
 export function trackStep(flow: string, step: string, index: number) {
   track("funnel_step", { flow, step, step_index: index });
+  track("configurator_step", {
+    flow,
+    step,
+    step_name: step,
+    step_index: index,
+  });
 }
 
 export function trackCta(ctaId: string, location: string, destination?: string) {
@@ -347,13 +405,49 @@ export function trackCta(ctaId: string, location: string, destination?: string) 
 
 export type ContactMethod = "phone" | "email" | "sms" | "directions";
 
-export function trackContact(method: ContactMethod, location: string) {
-  track("contact_click", { method, cta_location: location });
+export function trackContact(
+  method: ContactMethod,
+  location: string,
+  extra: { phone?: string } = {},
+) {
+  const eventId = newEventId();
+  const phone = extra.phone?.trim();
+  track("contact_click", {
+    method,
+    cta_location: location,
+    event_id: eventId,
+    ...(method === "phone" && phone ? { phone } : {}),
+  });
+  if (method === "phone" && ADS_PHONE_SEND_TO) {
+    gtag(
+      "event",
+      "conversion",
+      clean({
+        send_to: ADS_PHONE_SEND_TO,
+        transaction_id: eventId,
+        currency: LEAD_CURRENCY,
+        value: leadValue(),
+      }),
+    );
+  }
 }
 
 /** A click through to the Shopify store for in-stock doors. */
 export function trackShopClick(destination: string, location: string) {
-  track("shop_click", { destination, cta_location: location });
+  const eventId = newEventId();
+  const url = destination.slice(0, 200);
+  track("shop_click", {
+    destination: url,
+    cta_location: location,
+    event_id: eventId,
+  });
+  track("begin_checkout", {
+    checkout_type: "shopify",
+    destination: url,
+    cta_location: location,
+    event_id: eventId,
+    currency: LEAD_CURRENCY,
+  });
 }
 
 export function trackFormError(form: string, reason: string) {
@@ -402,11 +496,12 @@ export async function readJsonResponse<T extends { message?: string }>(
 export function appendTrackingFields(form: FormData): string {
   const eventId = newEventId();
   try {
+    const attribution = attributionFields();
     const fields: Record<string, string> = {
       event_id: eventId,
       fbp: cookie("_fbp"),
-      fbc: cookie("_fbc"),
-      ...attributionFields(),
+      fbc: buildFbc(cookie("_fbc"), attribution.fbclid || attribution.first_fbclid || ""),
+      ...attribution,
       ...gaIds(),
       ...interestFields(),
       page_path: window.location.pathname,
@@ -421,3 +516,5 @@ export function appendTrackingFields(form: FormData): string {
   }
   return eventId;
 }
+
+export { isShopUrl, LEAD_CURRENCY, leadValue, toE164 };

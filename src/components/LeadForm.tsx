@@ -45,6 +45,9 @@ export function LeadForm({
         leadType,
         email: String(form.get("email") ?? ""),
         phone: String(form.get("phone") ?? ""),
+        firstName: String(form.get("firstName") ?? ""),
+        lastName: String(form.get("lastName") ?? ""),
+        zip: String(form.get("zip") ?? ""),
       });
     } catch (error) {
       setStatus("error");

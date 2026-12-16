@@ -13,6 +13,17 @@
  * and a failed or slow call never affects the lead.
  */
 import { createHash } from "node:crypto";
+import {
+  buildFbc,
+  formTypeFor,
+  ga4MeasurementId,
+  LEAD_CURRENCY,
+  leadValue,
+  metaPixelId,
+  normalizeEmail,
+  normalizeName,
+  phoneDigitsForHash,
+} from "./conversions";
 
 const TIMEOUT_MS = 4000;
 
@@ -24,6 +35,8 @@ export type ServerLead = {
   firstName: string;
   lastName: string;
   zip: string;
+  city: string;
+  state: string;
   sourceUrl: string;
   ip: string;
   userAgent: string;
@@ -35,22 +48,34 @@ export type ServerLead = {
   gaSessionId: string;
   doorId: string;
   value: number;
+  serviceArea: string;
 };
 
 export type ServerResult = { meta: string; ga4: string };
 
-const sha256 = (value: string) => createHash("sha256").update(value).digest("hex");
+export function sha256Hex(value: string) {
+  return createHash("sha256").update(value).digest("hex");
+}
 
-function hashed(value: string) {
+export function hashed(value: string) {
   const clean = value.trim().toLowerCase();
-  return clean ? [sha256(clean)] : undefined;
+  return clean ? [sha256Hex(clean)] : undefined;
 }
 
 /** Meta wants digits only, with the country code. US numbers get a leading 1. */
-function hashedPhone(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  if (!digits) return undefined;
-  return [sha256(digits.length === 10 ? `1${digits}` : digits)];
+export function hashedPhone(phone: string) {
+  const digits = phoneDigitsForHash(phone);
+  return digits ? [sha256Hex(digits)] : undefined;
+}
+
+export function hashedEmail(email: string) {
+  const clean = normalizeEmail(email);
+  return clean ? [sha256Hex(clean)] : undefined;
+}
+
+export function hashedName(value: string) {
+  const clean = normalizeName(value);
+  return clean ? [sha256Hex(clean)] : undefined;
 }
 
 function compact<T extends Record<string, unknown>>(value: T) {
@@ -59,9 +84,13 @@ function compact<T extends Record<string, unknown>>(value: T) {
   );
 }
 
+export function resolvedFbc(lead: Pick<ServerLead, "fbc" | "fbclid">, now = Date.now()) {
+  return buildFbc(lead.fbc, lead.fbclid, now);
+}
+
 export function metaPayload(lead: ServerLead, now = Date.now()) {
-  const fbc =
-    lead.fbc || (lead.fbclid ? `fb.1.${now}.${lead.fbclid}` : "");
+  const fbc = resolvedFbc(lead, now);
+  const value = Number.isFinite(lead.value) ? lead.value : leadValue();
   return {
     data: [
       {
@@ -71,11 +100,13 @@ export function metaPayload(lead: ServerLead, now = Date.now()) {
         action_source: "website",
         event_source_url: lead.sourceUrl || undefined,
         user_data: compact({
-          em: hashed(lead.email),
+          em: hashedEmail(lead.email),
           ph: hashedPhone(lead.phone),
-          fn: hashed(lead.firstName),
-          ln: hashed(lead.lastName),
+          fn: hashedName(lead.firstName),
+          ln: hashedName(lead.lastName),
           zp: hashed(lead.zip.slice(0, 5)),
+          ct: hashed(lead.city),
+          st: hashed(lead.state),
           country: hashed("us"),
           client_ip_address: lead.ip,
           client_user_agent: lead.userAgent,
@@ -84,8 +115,10 @@ export function metaPayload(lead: ServerLead, now = Date.now()) {
         }),
         custom_data: compact({
           lead_type: lead.leadType,
-          currency: "USD",
-          value: lead.value,
+          form_type: formTypeFor(lead.leadType),
+          currency: LEAD_CURRENCY,
+          value,
+          lead_value: value,
           content_type: lead.doorId ? "product" : undefined,
           content_ids: lead.doorId ? [lead.doorId] : undefined,
         }),
@@ -98,7 +131,7 @@ export function metaPayload(lead: ServerLead, now = Date.now()) {
 }
 
 async function sendMeta(lead: ServerLead) {
-  const pixel = process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const pixel = metaPixelId();
   const token = process.env.META_CAPI_ACCESS_TOKEN;
   if (!pixel || !token) return "off";
   const version = process.env.META_GRAPH_VERSION || "v22.0";
@@ -121,6 +154,7 @@ async function sendMeta(lead: ServerLead) {
 export function ga4Payload(lead: ServerLead, now = Date.now()) {
   const clientId =
     lead.gaClientId || `${Math.floor(Math.random() * 1e9)}.${Math.floor(now / 1000)}`;
+  const value = Number.isFinite(lead.value) ? lead.value : leadValue();
   return {
     client_id: clientId,
     events: [
@@ -128,11 +162,14 @@ export function ga4Payload(lead: ServerLead, now = Date.now()) {
         name: "lead_received",
         params: compact({
           lead_type: lead.leadType,
+          form_type: formTypeFor(lead.leadType),
           event_id: lead.eventId,
           session_id: lead.gaSessionId,
           engagement_time_msec: 1,
-          currency: "USD",
-          value: lead.value,
+          currency: LEAD_CURRENCY,
+          value,
+          lead_value: value,
+          service_area: lead.serviceArea,
           item_id: lead.doorId,
           ga_client_known: lead.gaClientId ? "yes" : "no",
         }),
@@ -142,7 +179,7 @@ export function ga4Payload(lead: ServerLead, now = Date.now()) {
 }
 
 async function sendGa4(lead: ServerLead) {
-  const id = process.env.NEXT_PUBLIC_GA4_ID || "G-4CTB6N724J";
+  const id = ga4MeasurementId();
   const secret = process.env.GA4_API_SECRET;
   if (!secret) return "off";
   const response = await fetch(

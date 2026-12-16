@@ -371,6 +371,9 @@ export function DoorConfigurator() {
         opts: designOpts(glass, handle, finish),
         email: String(form.get("email") ?? ""),
         phone: String(form.get("phone") ?? ""),
+        firstName: String(form.get("firstName") ?? ""),
+        lastName: String(form.get("lastName") ?? ""),
+        zip: String(form.get("zip") ?? ""),
       });
     } catch (error) {
       setStatus("error");
@@ -686,7 +689,8 @@ export function DoorConfigurator() {
               </div>
               <p className="section-copy">
                 After the drawing is approved, a custom door usually takes 8 to
-                16 weeks. Doors already in stock are at artisticentrances.shop.
+                16 weeks. Doors already in stock are at{" "}
+                <a href="https://artisticentrances.shop">artisticentrances.shop</a>.
                 An expert confirms measurements, compatibility, and price before
                 anything is built.
               </p>

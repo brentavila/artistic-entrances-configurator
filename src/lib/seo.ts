@@ -53,6 +53,10 @@ export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
   };
 }
 
+// Summerlin, Enterprise, Paradise and similar are neighborhoods or unincorporated
+// areas, so they are typed as Place rather than City.
+const incorporatedCities = new Set(["Las Vegas", "Henderson", "North Las Vegas", "Boulder City"]);
+
 export function localBusinessSchema() {
   const logo = `${business.siteUrl}${business.logoPath}`;
   return {
@@ -82,7 +86,7 @@ export function localBusinessSchema() {
       longitude: business.longitude,
     },
     areaServed: serviceCities.map((name) => ({
-      "@type": "City",
+      "@type": incorporatedCities.has(name) ? "City" : "Place",
       name,
       containedInPlace: { "@type": "State", name: "Nevada" },
     })),

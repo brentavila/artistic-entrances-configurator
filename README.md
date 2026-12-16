@@ -105,17 +105,11 @@ n8n is the right place for the conversational follow-up outside Las Vegas and, l
 
 ## Analytics
 
-Google Tag Manager container: `GTM-TPFGF2VM`
+Google Tag Manager container: `GTM-TPFGF2VM`. GA4 `G-4CTB6N724J`. Meta pixel `854613723553225`. Google Ads `AW-18607414142`.
 
-Events:
+Lead and conversion events: `generate_lead`, `contact_click`, `view_item`, `configurator_step`, `begin_checkout` / `shop_click`. Full table, GTM setup, and Vercel env vars: `docs/tracking.md`. Event dictionary: `docs/analytics.md`.
 
-- `configurator_start`
-- `configurator_step_view`
-- `configurator_option_select`
-- `configurator_complete`
-- `generate_lead`
-
-No contact information is pushed to the data layer.
+`generate_lead` includes `user_data` (email, E.164 phone, name, address) for GTM Google Ads enhanced conversions. Other events do not. Site-side Ads `send_to` vars stay unset so GTM is the only Ads conversion path.
 
 ## Launch Checklist
 
