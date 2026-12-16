@@ -12,3 +12,6 @@ asset-audit/
 # typescript
 tsconfig.tsbuildinfo
 *.tsbuildinfo
+
+# Raw owner photos and videos. Web-ready copies live in public/showroom.
+/public/Artistic Entrances/

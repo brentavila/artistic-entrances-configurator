@@ -1,0 +1,792 @@
+[
+  {
+    "slug": "lion-medallion-double-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.37.40 PM (4).jpeg",
+    "orientation": "portrait",
+    "description": "Front view of a finished double iron door with lion-head medallions, gold-toned scroll accents and a Greek-key border, standing on a steel display frame in a warehouse.",
+    "alt": "Double iron entry door with lion-head medallions, gold-tone scrollwork and a Greek-key border",
+    "suggestedUse": [
+      "about-gallery",
+      "about-hero"
+    ],
+    "hero": {
+      "focusY": 0.5
+    },
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home. Sharp, well lit, symmetrical. Near-duplicate source 8 (arched version with monogram on the transom) was left out.",
+    "source_size": {
+      "width": 1200,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "lion-medallion-double-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 89384
+      },
+      {
+        "file": "lion-medallion-double-door-1280.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 232276
+      }
+    ],
+    "widths": [
+      640,
+      1200
+    ],
+    "intrinsic": {
+      "width": 1200,
+      "height": 1600
+    },
+    "heroFile": {
+      "file": "lion-medallion-double-door-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 159386,
+      "upscaledFromWidth": 1200
+    }
+  },
+  {
+    "slug": "arched-scroll-double-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.37.39 PM.jpeg",
+    "orientation": "portrait",
+    "description": "Front view of a finished arched-top double iron door with branching scrollwork in the glass panels and lower decorative panels, on a warehouse display frame.",
+    "alt": "Arched double iron door with branching scrollwork over glass and decorative lower panels",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery",
+      "lv-hero"
+    ],
+    "hero": {
+      "focusY": 0.42
+    },
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 1199,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "arched-scroll-double-door-640.webp",
+        "width": 640,
+        "height": 854,
+        "bytes": 62558
+      },
+      {
+        "file": "arched-scroll-double-door-1280.webp",
+        "width": 1199,
+        "height": 1600,
+        "bytes": 134016
+      }
+    ],
+    "widths": [
+      640,
+      1199
+    ],
+    "intrinsic": {
+      "width": 1199,
+      "height": 1600
+    },
+    "heroFile": {
+      "file": "arched-scroll-double-door-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 82932,
+      "upscaledFromWidth": 1199
+    }
+  },
+  {
+    "slug": "arched-double-door-transom",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.37.39 PM (3).jpeg",
+    "orientation": "portrait",
+    "description": "Round-top double iron door with an arched scrollwork transom and curved glass panels, shown on a warehouse display frame.",
+    "alt": "Round-top double iron door with scrollwork transom and curved glass panels",
+    "suggestedUse": [
+      "about-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "arched-double-door-transom-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 86174
+      },
+      {
+        "file": "arched-double-door-transom-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 164646
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "peacock-double-door-transom",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.43.07 PM.jpeg",
+    "orientation": "portrait",
+    "description": "Double iron door and matching transom with colored peacock artwork in the glass and scrollwork, on a warehouse display frame.",
+    "alt": "Double iron door with colorful peacock artwork in the glass and a matching transom",
+    "suggestedUse": [
+      "about-gallery",
+      "about-hero"
+    ],
+    "hero": {
+      "focusY": 0.5
+    },
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "peacock-double-door-transom-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 99804
+      },
+      {
+        "file": "peacock-double-door-transom-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 205236
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    },
+    "heroFile": {
+      "file": "peacock-double-door-transom-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 172296,
+      "upscaledFromWidth": 960
+    }
+  },
+  {
+    "slug": "peacock-single-door-sidelite",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.43.07 PM (1).jpeg",
+    "orientation": "portrait",
+    "description": "Single iron door with a narrow sidelite and a large peacock motif in the scrollwork and amber glass, on a warehouse display frame.",
+    "alt": "Single iron door with a peacock motif in scrollwork and amber glass, plus a narrow sidelite",
+    "suggestedUse": [
+      "about-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "peacock-single-door-sidelite-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 95634
+      },
+      {
+        "file": "peacock-single-door-sidelite-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 197034
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "modern-fluted-door-wood-band",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.04 PM (5).jpeg",
+    "orientation": "portrait",
+    "description": "Modern black door with vertical fluted panels, a wood-tone horizontal band, a long vertical pull handle and a keypad-style lock, shown on a warehouse display frame.",
+    "alt": "Modern black door with vertical fluted panels, a wood-tone band and a long vertical pull handle",
+    "suggestedUse": [
+      "about-gallery",
+      "about-hero",
+      "lv-gallery",
+      "lv-hero"
+    ],
+    "hero": {
+      "focusY": 0.5
+    },
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home. Same design as source 28 (28 is a mirrored hinge side and slightly less sharp).",
+    "source_size": {
+      "width": 1200,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "modern-fluted-door-wood-band-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 42936
+      },
+      {
+        "file": "modern-fluted-door-wood-band-1280.webp",
+        "width": 1200,
+        "height": 1600,
+        "bytes": 120294
+      }
+    ],
+    "widths": [
+      640,
+      1200
+    ],
+    "intrinsic": {
+      "width": 1200,
+      "height": 1600
+    },
+    "heroFile": {
+      "file": "modern-fluted-door-wood-band-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 66152,
+      "upscaledFromWidth": 1200
+    }
+  },
+  {
+    "slug": "gold-pull-scroll-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.37.39 PM (7).jpeg",
+    "orientation": "portrait",
+    "description": "Single iron door with scrollwork over amber-tinted glass and a tall gold-finish pull handle, on a warehouse display frame.",
+    "alt": "Single iron door with scrollwork over amber glass and a tall gold-finish pull handle",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery",
+      "lv-detail"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "gold-pull-scroll-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 60678
+      },
+      {
+        "file": "gold-pull-scroll-door-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 112054
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "scrollwork-single-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.07 PM (7).jpeg",
+    "orientation": "portrait",
+    "description": "Single iron door with a tall scrollwork panel over textured glass and a twisted-bar pull, on a warehouse display frame.",
+    "alt": "Single iron door with a tall scrollwork panel over textured glass",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "scrollwork-single-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 84288
+      },
+      {
+        "file": "scrollwork-single-door-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 155262
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "circle-pattern-double-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.07 PM (10).jpeg",
+    "orientation": "portrait",
+    "description": "Double iron door with interlocking circular frames around frosted glass and long vertical pulls, shown on a warehouse display frame.",
+    "alt": "Double iron door with interlocking circular frames around frosted glass",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "circle-pattern-double-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 38428
+      },
+      {
+        "file": "circle-pattern-double-door-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 70936
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "geometric-double-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.05 PM (4).jpeg",
+    "orientation": "portrait",
+    "description": "Double iron door with a nested rectangular geometric pattern over frosted glass, on a warehouse display frame.",
+    "alt": "Double iron door with a nested rectangular geometric pattern over frosted glass",
+    "suggestedUse": [
+      "about-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "geometric-double-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 44464
+      },
+      {
+        "file": "geometric-double-door-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 80568
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    }
+  },
+  {
+    "slug": "brown-double-door-smart-lock",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.02 PM (1).jpeg",
+    "orientation": "portrait",
+    "description": "Double iron door in a brown finish with overlapping circular frames and two black keypad-style handle sets, on a warehouse display frame.",
+    "alt": "Brown double iron door with overlapping circular frames and black keypad-style handle sets",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery",
+      "lv-hero"
+    ],
+    "hero": {
+      "focusY": 0.5
+    },
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home.",
+    "source_size": {
+      "width": 960,
+      "height": 1280
+    },
+    "files": [
+      {
+        "file": "brown-double-door-smart-lock-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 54910
+      },
+      {
+        "file": "brown-double-door-smart-lock-1280.webp",
+        "width": 960,
+        "height": 1280,
+        "bytes": 120712
+      }
+    ],
+    "widths": [
+      640,
+      960
+    ],
+    "intrinsic": {
+      "width": 960,
+      "height": 1280
+    },
+    "heroFile": {
+      "file": "brown-double-door-smart-lock-hero.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 98574,
+      "upscaledFromWidth": 960
+    }
+  },
+  {
+    "slug": "ornate-arched-double-door",
+    "kind": "image",
+    "source": "WhatsApp Image 2026-11-30 at 5.41.04 PM (6).jpeg",
+    "orientation": "portrait",
+    "description": "Arched double iron door with dense decorative metal pattern and two round gold-tone accents, on a warehouse display frame.",
+    "alt": "Arched double iron door with a dense decorative metal pattern and round gold-tone accents",
+    "suggestedUse": [
+      "about-gallery"
+    ],
+    "notes": "Photographed in a warehouse on a steel display frame, not on an installed home. Smaller source (810x1080).",
+    "source_size": {
+      "width": 810,
+      "height": 1080
+    },
+    "files": [
+      {
+        "file": "ornate-arched-double-door-640.webp",
+        "width": 640,
+        "height": 853,
+        "bytes": 69138
+      },
+      {
+        "file": "ornate-arched-double-door-1280.webp",
+        "width": 810,
+        "height": 1080,
+        "bytes": 103328
+      }
+    ],
+    "widths": [
+      640,
+      810
+    ],
+    "intrinsic": {
+      "width": 810,
+      "height": 1080
+    }
+  },
+  {
+    "slug": "scrollwork-rosette-closeup",
+    "kind": "image",
+    "source": "AE - 1000006.jpeg",
+    "orientation": "portrait",
+    "description": "Close-up of iron scrollwork with a metal rosette over mesh behind the glass.",
+    "alt": "Close-up of iron scrollwork and a metal rosette on a door",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-detail"
+    ],
+    "notes": "Phone close-up, slightly soft at the edges but fine as a detail tile. Duplicate source: WhatsApp 5.43.08 PM (2).",
+    "source_size": {
+      "width": 900,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "scrollwork-rosette-closeup-640.webp",
+        "width": 640,
+        "height": 1138,
+        "bytes": 148984
+      },
+      {
+        "file": "scrollwork-rosette-closeup-1280.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 247780
+      }
+    ],
+    "widths": [
+      640,
+      900
+    ],
+    "intrinsic": {
+      "width": 900,
+      "height": 1600
+    }
+  },
+  {
+    "slug": "hammered-glass-scroll-closeup",
+    "kind": "image",
+    "source": "AE - 1000003.jpeg",
+    "orientation": "portrait",
+    "description": "Close-up of black iron scrollwork seen through hammered textured glass.",
+    "alt": "Close-up of black iron scrollwork behind hammered textured glass",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-detail"
+    ],
+    "notes": "Phone close-up. Duplicate source: WhatsApp 5.43.08 PM (1).",
+    "source_size": {
+      "width": 900,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "hammered-glass-scroll-closeup-640.webp",
+        "width": 640,
+        "height": 1138,
+        "bytes": 171294
+      },
+      {
+        "file": "hammered-glass-scroll-closeup-1280.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 297934
+      }
+    ],
+    "widths": [
+      640,
+      900
+    ],
+    "intrinsic": {
+      "width": 900,
+      "height": 1600
+    }
+  },
+  {
+    "slug": "installed-entry-gold-handle",
+    "kind": "image",
+    "source": "ae-single-door-gold-handle.jpeg",
+    "orientation": "portrait",
+    "description": "Installed single iron entry door standing open on a stucco home, with a gold-tone pull handle, scrollwork, an arched transom and two sidelights.",
+    "alt": "Open iron entry door with scrollwork and a gold-tone handle on a stucco home with arched transom and sidelights",
+    "suggestedUse": [
+      "about-gallery",
+      "lv-gallery",
+      "lv-hero",
+      "lv-detail"
+    ],
+    "notes": "Best installed-home photo in the set (daylight, sharp). A small figure is visible inside the house, not identifiable. No house number or street sign visible. Source also exists as a video, ae-single-door-gold-handle-close-up.mp4. A 16:9 hero crop was tried and rejected (cuts the door awkwardly); use as a portrait feature image instead.",
+    "source_size": {
+      "width": 900,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "installed-entry-gold-handle-640.webp",
+        "width": 640,
+        "height": 1138,
+        "bytes": 73460
+      },
+      {
+        "file": "installed-entry-gold-handle-1280.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 120600
+      }
+    ],
+    "widths": [
+      640,
+      900
+    ],
+    "intrinsic": {
+      "width": 900,
+      "height": 1600
+    }
+  },
+  {
+    "slug": "pivot-door-open-dusk",
+    "kind": "image",
+    "source": "ae-pivot-door-2.jpeg",
+    "orientation": "portrait",
+    "description": "Large glass door opened on a pivot at the entry of a stucco home at dusk, with a paver walkway and a lit interior.",
+    "alt": "Large pivot glass door standing open at a stucco home entry at dusk",
+    "suggestedUse": [
+      "lv-gallery",
+      "about-gallery"
+    ],
+    "notes": "Installed home, low light, grainy at full size. Two tiny back-lit figures inside, not identifiable. No house number visible.",
+    "source_size": {
+      "width": 900,
+      "height": 1600
+    },
+    "files": [
+      {
+        "file": "pivot-door-open-dusk-640.webp",
+        "width": 640,
+        "height": 1138,
+        "bytes": 48200
+      },
+      {
+        "file": "pivot-door-open-dusk-1280.webp",
+        "width": 900,
+        "height": 1600,
+        "bytes": 78974
+      }
+    ],
+    "widths": [
+      640,
+      900
+    ],
+    "intrinsic": {
+      "width": 900,
+      "height": 1600
+    }
+  },
+  {
+    "slug": "pivot-door-dusk",
+    "kind": "video",
+    "source": "ae-pivot-door.mp4",
+    "orientation": "portrait",
+    "description": "Vertical clip (478x850, 10.2 s) filmed from inside, showing a pivot door with a long vertical handle and a dusk view of a patio beyond.",
+    "alt": "Pivot entry door with a long vertical handle seen from inside at dusk",
+    "suggestedUse": [
+      "lv-video",
+      "about-video"
+    ],
+    "notes": "Low resolution. Not previewed beyond a mid-clip frame. Audio track not checked.",
+    "files": [
+      {
+        "file": "video/pivot-door-dusk.mp4",
+        "bytes": 2380750
+      }
+    ]
+  },
+  {
+    "slug": "pivot-door-interior",
+    "kind": "video",
+    "source": "ae-pivot-door-3.mp4",
+    "orientation": "portrait",
+    "description": "Short vertical clip (478x850, 4.3 s) of a dark-framed glass pivot door seen from inside a room with light plank flooring.",
+    "alt": "Dark-framed glass pivot door seen from inside a room",
+    "suggestedUse": [
+      "lv-video"
+    ],
+    "notes": "Low resolution, dim. Not previewed beyond a mid-clip frame.",
+    "files": [
+      {
+        "file": "video/pivot-door-interior.mp4",
+        "bytes": 888919
+      }
+    ]
+  },
+  {
+    "slug": "holiday-entry-doors",
+    "kind": "video",
+    "source": "ae-showroom-christmas-decor.mp4",
+    "orientation": "portrait",
+    "description": "Vertical clip (478x850, 8.7 s) of a pair of scrollwork iron entry doors with a holiday wreath and string lights on a tiled-roof home at night.",
+    "alt": "Pair of iron entry doors with a holiday wreath and string lights at night",
+    "suggestedUse": [
+      "about-video",
+      "lv-video"
+    ],
+    "notes": "File name says showroom, but the sampled frame shows a home entry, so it is not treated as showroom footage. Low resolution. Seasonal.",
+    "files": [
+      {
+        "file": "video/holiday-entry-doors.mp4",
+        "bytes": 1949626
+      }
+    ]
+  },
+  {
+    "slug": "scroll-door-closeup-pan",
+    "kind": "video",
+    "source": "ae-single-door-closeup-pan-out.mp4",
+    "orientation": "portrait",
+    "description": "Vertical clip (464x832, 6.5 s) that starts on a scrollwork door panel and handle and pans out.",
+    "alt": "Close-up of a scrollwork iron door panel and twisted handle",
+    "suggestedUse": [
+      "lv-video",
+      "about-video"
+    ],
+    "notes": "Low resolution. Sampled one mid-clip frame only.",
+    "files": [
+      {
+        "file": "video/scroll-door-closeup-pan.mp4",
+        "bytes": 2572664
+      }
+    ]
+  },
+  {
+    "slug": "gold-handle-closeup",
+    "kind": "video",
+    "source": "ae-single-door-gold-handle-close-up.mp4",
+    "orientation": "portrait",
+    "description": "Vertical clip (478x850, 8.7 s) close-up of a gold-tone pull handle beside scrollwork and a deadbolt on a dark door.",
+    "alt": "Close-up of a gold-tone pull handle and deadbolt on a dark iron door",
+    "suggestedUse": [
+      "lv-video",
+      "lv-detail"
+    ],
+    "notes": "Low resolution. Matches the door in installed-entry-gold-handle.",
+    "files": [
+      {
+        "file": "video/gold-handle-closeup.mp4",
+        "bytes": 2101781
+      }
+    ]
+  },
+  {
+    "slug": "pivot-door-new-construction",
+    "kind": "video",
+    "source": "ae-single-door-wide-new-construction.mp4",
+    "orientation": "portrait",
+    "description": "Vertical clip (576x1024, 6.3 s) of a black pivot door with horizontal glass slats set in an unfinished plywood-sheathed wall.",
+    "alt": "Black pivot door with horizontal glass slats in a new-construction wall",
+    "suggestedUse": [
+      "lv-video",
+      "lv-hero-video"
+    ],
+    "notes": "Best-resolution video of the set. Dirt lot in frame, no house number or sign seen in the sampled frame.",
+    "files": [
+      {
+        "file": "video/pivot-door-new-construction.mp4",
+        "bytes": 1424042
+      }
+    ]
+  }
+]
