@@ -1,0 +1,560 @@
+/* Las Vegas landing page. Prefix lv-. Uses tokens from globals.css. */
+
+.lv-page {
+  --lv-max: 1180px;
+  overflow-x: clip;
+}
+
+.lv-eyebrow {
+  color: #7a5c2a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+
+.lv-btn {
+  align-items: center;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  min-height: 56px;
+  padding: 0 28px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 180ms, color 180ms, border-color 180ms;
+}
+
+.lv-btn-primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.lv-btn-primary:hover {
+  background: #7a5c2a;
+  border-color: #7a5c2a;
+}
+
+.lv-btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.lv-btn-ghost:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.lv-btn-light {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.lv-btn-light:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* ---------- Hero ---------- */
+
+.lv-hero {
+  align-items: center;
+  background: var(--cream);
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  margin: 0 auto;
+  max-width: none;
+  padding: 56px max(24px, calc((100% - var(--lv-max)) / 2)) 64px;
+}
+
+.lv-hero h1 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(44px, 5.6vw, 80px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0;
+}
+
+.lv-sub {
+  color: var(--ink-soft);
+  font-size: clamp(19px, 1.8vw, 22px);
+  line-height: 1.6;
+  margin: 24px 0 32px;
+  max-width: 600px;
+}
+
+.lv-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+
+.lv-actions-center {
+  justify-content: center;
+}
+
+.lv-call {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.lv-call span {
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.lv-call-number {
+  color: var(--ink);
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 14px 0;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.lv-call-light span {
+  color: #e5dfd0;
+}
+
+.lv-call-light .lv-call-number {
+  color: #fff;
+}
+
+.lv-nap {
+  border-top: 1px solid var(--line);
+  display: grid;
+  font-size: 17px;
+  font-style: normal;
+  gap: 4px;
+  line-height: 1.5;
+  margin-top: 36px;
+  max-width: 600px;
+  padding-top: 22px;
+}
+
+.lv-nap strong {
+  font-size: 18px;
+}
+
+.lv-nap-link {
+  color: var(--ink);
+  font-weight: 700;
+  padding: 10px 0;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  width: fit-content;
+}
+
+.lv-hero-figure {
+  aspect-ratio: 4 / 5;
+  background: var(--sand);
+  margin: 0;
+  max-height: 640px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.lv-hero-figure img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+  width: 100%;
+}
+
+/* ---------- Answer capsule ---------- */
+
+.lv-capsule {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 48px 24px 52px;
+}
+
+.lv-capsule p {
+  border-left: 4px solid var(--gold);
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 24px;
+}
+
+/* ---------- Generic section ---------- */
+
+.lv-section {
+  margin: 0 auto;
+  max-width: var(--lv-max);
+  padding: 80px 24px;
+}
+
+.lv-band {
+  background: var(--cream);
+}
+
+.lv-intro {
+  margin-bottom: 36px;
+  max-width: 720px;
+}
+
+.lv-intro h2,
+.lv-areas h2,
+.lv-final h2 {
+  font-family: var(--font-display), serif;
+  font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.lv-intro p:not(.lv-eyebrow) {
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 18px 0 0;
+}
+
+.lv-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 40px 0 0;
+}
+
+/* ---------- Door style cards ---------- */
+
+.lv-cards {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv-card-img {
+  aspect-ratio: 3 / 4;
+  background: var(--sand);
+  overflow: hidden;
+  position: relative;
+}
+
+.lv-card-img img,
+.lv-gallery img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.lv-tag {
+  background: rgba(23, 22, 18, 0.88);
+  bottom: 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  left: 10px;
+  letter-spacing: 0.1em;
+  padding: 6px 10px;
+  position: absolute;
+  text-transform: uppercase;
+}
+
+.lv-cards h3 {
+  font-family: var(--font-display), serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 18px 0 8px;
+}
+
+.lv-cards p {
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- Why iron ---------- */
+
+.lv-points {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv-points li {
+  background: var(--paper);
+  border-top: 3px solid var(--gold);
+  padding: 28px;
+}
+
+.lv-points h3,
+.lv-steps h3 {
+  font-family: var(--font-display), serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 10px;
+}
+
+.lv-points p,
+.lv-steps p {
+  color: var(--ink-soft);
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---------- Steps ---------- */
+
+.lv-steps {
+  counter-reset: lv-step;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv-steps li {
+  border-top: 2px solid var(--ink);
+  counter-increment: lv-step;
+  padding-top: 18px;
+}
+
+.lv-steps li::before {
+  color: #7a5c2a;
+  content: "0" counter(lv-step);
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.lv-steps h3 {
+  font-size: 22px;
+}
+
+.lv-steps p {
+  font-size: 17px;
+}
+
+/* ---------- Areas ---------- */
+
+.lv-areas {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 8px 24px 80px;
+}
+
+.lv-areas h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+}
+
+.lv-areas p {
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 16px 0 0;
+}
+
+/* ---------- Gallery ---------- */
+
+.lv-gallery {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lv-gallery li {
+  aspect-ratio: 3 / 4;
+  background: var(--sand);
+  overflow: hidden;
+}
+
+.lv-clips {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px auto 0;
+  max-width: 640px;
+}
+
+.lv-clip {
+  border-radius: 0;
+}
+
+/* ---------- Final CTA ---------- */
+
+.lv-final {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.lv-final > p {
+  color: #e5dfd0;
+  font-size: 19px;
+  line-height: 1.7;
+  margin: 18px auto 32px;
+  max-width: 640px;
+}
+
+.lv-final h2 {
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+/* ---------- Mobile bar ---------- */
+
+.lv-bar {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .lv-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lv-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lv-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .lv-hero {
+    gap: 36px;
+    grid-template-columns: 1fr;
+    padding-top: 40px;
+  }
+
+  .lv-hero-figure {
+    aspect-ratio: 4 / 3;
+    max-height: 420px;
+  }
+
+  .lv-hero-figure img {
+    object-position: 50% 30%;
+  }
+
+  .lv-points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .lv-section {
+    padding: 56px 20px;
+  }
+
+  .lv-cards {
+    gap: 20px 14px;
+  }
+
+  .lv-cards h3 {
+    font-size: 22px;
+  }
+
+  .lv-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .lv-btn {
+    width: 100%;
+  }
+
+  .lv-clips {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+
+  .lv-page ~ footer {
+    padding-bottom: 84px;
+  }
+
+  .lv-bar {
+    background: var(--ink);
+    border-top: 2px solid var(--gold);
+    bottom: 0;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    left: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0;
+    z-index: 40;
+  }
+
+  .lv-bar a {
+    align-items: center;
+    display: flex;
+    font-size: 17px;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 52px;
+    text-decoration: none;
+  }
+
+  .lv-bar-call {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .lv-bar-quote {
+    background: var(--gold);
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 480px) {
+  .lv-call-number {
+    font-size: 24px;
+  }
+
+  .lv-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-btn {
+    transition: none;
+  }
+}
