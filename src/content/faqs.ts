@@ -169,11 +169,6 @@ export const catalogFaqs: Faq[] = [
       "Artistic Entrances uses your request to send catalog information with sizing notes, finish choices, and customization ideas. A person follows up. The form does not unlock an unattended file download.",
   },
   {
-    question: "Is the $500 Amazon gift card included with the catalog?",
-    answer:
-      "No. The published offer is a $500 Amazon gift card when you purchase a qualifying custom iron entry door. Terms and conditions apply. Mention the offer when you call or request a quote.",
-  },
-  {
     question: "Does a catalog request save a door design?",
     answer:
       "A catalog request saves your contact information and ZIP code. To save a door, glass type, handle, and finish, use Design Your Door.",

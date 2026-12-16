@@ -20,7 +20,7 @@ export default function ProjectsPage() {
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Projects", path: "/projects" },
+          { name: "Our Work", path: "/projects" },
         ])}
       />
       <section className="page-hero">

@@ -6,7 +6,6 @@ const paths = [
   "/design-your-door",
   "/planner",
   "/projects",
-  "/gallery",
   "/las-vegas-iron-doors",
   "/catalog",
   "/about",
@@ -19,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.map((path) => ({
     url: `${business.siteUrl}${path}`,
     lastModified,
-    changeFrequency: path === "/" || path === "/gallery" ? "weekly" : "monthly",
+    changeFrequency: path === "/" || path === "/catalog" ? "weekly" : "monthly",
     priority:
       path === "/" || path === "/las-vegas-iron-doors"
         ? 1
