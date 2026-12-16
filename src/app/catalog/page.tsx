@@ -54,11 +54,6 @@ export default function CatalogPage() {
             <li>Decide whether you want clear, frosted, rain, or Aquatex glass.</li>
             <li>Call the showroom or send a quote request with those choices.</li>
           </ol>
-          <p>
-            A $500 Amazon gift card is offered with the purchase of a qualifying
-            custom iron entry door. Terms and conditions apply. Mention it when
-            you request a quote. Requesting the catalog does not redeem the offer.
-          </p>
         </div>
         <LeadForm
           leadType="catalog"
