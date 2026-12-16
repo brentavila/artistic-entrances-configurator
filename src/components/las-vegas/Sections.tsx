@@ -130,10 +130,10 @@ export function DoorStyles() {
       <p className="lv-more">
         <a
           className="lv-btn lv-btn-ghost"
-          href="/gallery"
+          href="/catalog"
           data-cta-location="landing_styles_gallery"
         >
-          Browse the gallery
+          Browse the door catalog
         </a>
         <a
           className="lv-btn lv-btn-primary"

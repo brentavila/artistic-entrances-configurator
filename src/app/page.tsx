@@ -52,7 +52,7 @@ export default function HomePage() {
           </p>
         </div>
         <FeaturedDoors />
-        <a className="secondary-action section-action" data-cta="browse_gallery" data-cta-location="featured_doors" href="/gallery">
+        <a className="secondary-action section-action" data-cta="browse_gallery" data-cta-location="featured_doors" href="/catalog">
           Browse the Full Gallery
         </a>
       </section>
@@ -98,7 +98,7 @@ export default function HomePage() {
             Share your details and Artistic Entrances will follow up with sizing,
             finish, and customization information.
           </p>
-          <a className="primary-action" data-cta="request_catalog" data-cta-location="catalog_band" href="/catalog">
+          <a className="primary-action" data-cta="request_catalog" data-cta-location="catalog_band" href="/catalog#request-catalog">
             Request the Catalog
           </a>
         </div>

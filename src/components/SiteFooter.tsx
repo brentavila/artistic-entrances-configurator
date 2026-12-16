@@ -20,11 +20,11 @@ export function SiteFooter() {
         {business.hoursLabel}
       </address>
       <nav aria-label="Footer" data-cta-location="footer">
-        <a href="/projects">Projects</a>
-        <a href="/gallery">Gallery</a>
+        <a href="/projects">Our Work</a>
+        <a data-cta="browse_catalog" href="/catalog">Door Catalog</a>
+        <a href="https://artisticentrances.shop/collections/iron-doors" rel="noopener noreferrer" target="_blank">In-Stock Doors</a>
         <a data-cta="design_your_door" href="/design-your-door">Design Your Door</a>
         <a href="/las-vegas-iron-doors">Las Vegas</a>
-        <a data-cta="request_catalog" href="/catalog">Catalog</a>
         <a href="/about">About</a>
         <a href="/contact">Contact</a>
         <a href="/privacy">Privacy</a>

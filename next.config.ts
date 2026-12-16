@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // The old GoHighLevel site's pages. Everything else there was a single page.
   async redirects() {
     return [
+      // The door gallery and the catalog request page are now one page.
+      { source: "/gallery", destination: "/catalog", permanent: true },
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       { source: "/terms-of-services", destination: "/privacy", permanent: true },
       { source: "/terms-of-service", destination: "/privacy", permanent: true },

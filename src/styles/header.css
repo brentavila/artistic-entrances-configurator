@@ -1,0 +1,62 @@
+/* Header actions: phone and quote are both buttons. */
+.header-actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.header-actions .header-phone {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  min-height: 48px;
+  padding: 0 18px;
+  text-decoration: none;
+  transition: background 180ms, color 180ms;
+  white-space: nowrap;
+}
+
+.header-actions .header-phone:hover,
+.header-actions .header-phone:focus-visible {
+  background: var(--ink);
+  color: #fff;
+}
+
+.nav-external {
+  font-size: 0.85em;
+}
+
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 10px 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Phone and quote sit on their own row, full width, easy to tap. */
+  .header-actions {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .header-actions .header-phone,
+  .header-actions .header-cta {
+    display: inline-flex;
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  .header-actions .header-cta {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+}
